@@ -154,6 +154,68 @@ def og_image(url):
     return ""
 
 
+def meta_content(page, *names):
+    for n in names:
+        for pat in (rf'<meta[^>]+(?:property|name)=["\']{re.escape(n)}["\'][^>]+content=["\']([^"\']*)',
+                    rf'<meta[^>]+content=["\']([^"\']*)["\'][^>]+(?:property|name)=["\']{re.escape(n)}["\']'):
+            m = re.search(pat, page, flags=re.I)
+            if m and m.group(1).strip():
+                return html.unescape(m.group(1).strip())
+    return ""
+
+
+def parse_html_list(src, known):
+    """没有订阅源的网站：读栏目页里的文章链接，再逐篇读标题 / 简介 / 封面图 / 日期。"""
+    enc = src.get("encoding", "utf-8")
+    page = get(src["url"], timeout=src.get("timeout", 20)).decode(enc, "ignore")
+    links = []
+    for m in re.finditer(src["link_re"], page):
+        u = m.group(0)
+        if u.startswith("//"):
+            u = "https:" + u
+        elif u.startswith("/"):
+            u = src["base"].rstrip("/") + u
+        if u not in links:
+            links.append(u)
+    if src.get("sort_desc"):
+        links.sort(reverse=True)
+    links = [u for u in links[: src.get("scan", 30)] if item_id(u) not in known]
+
+    def one(u):
+        try:
+            a = get(u, timeout=15).decode(enc, "ignore")
+        except Exception:
+            return None
+        title = meta_content(a, "og:title") or (re.search(r"<title>([^<]*)", a, re.I) or [None, ""])[1]
+        title = re.split(src.get("title_split", r"_|\s[|｜]\s"), html.unescape(title))[0].strip()
+        desc = meta_content(a, "og:description", "description")
+        if not desc:
+            for para in re.findall(r"<p[^>]*>(.*?)</p>", a, flags=re.S | re.I):
+                t = clean_text(para)
+                if len(t) > 40:
+                    desc = t
+                    break
+        img = ""
+        if src.get("img_re"):  # 指定的正文配图规则（避免拿到网站 logo）
+            m = re.search(src["img_re"], a, flags=re.I)
+            img = m.group(0) if m else ""
+        img = img or meta_content(a, "og:image", "twitter:image")
+        if not img:
+            m = re.search(r'<img[^>]+src=["\']([^"\']+\.(?:jpe?g|png|webp)[^"\']*)', a, flags=re.I)
+            img = m.group(1) if m else ""
+            if img.startswith("/"):
+                img = src["base"].rstrip("/") + img
+        d = parse_date(meta_content(a, "article:published_time", "pubdate", "publish-date"))
+        if d is None:
+            m = re.search(r"/(20\d{2})(\d{2})/(\d{2})-", u)
+            if m:
+                d = datetime(int(m[1]), int(m[2]), int(m[3]), 4, tzinfo=timezone.utc)
+        return {"title": clean_text(title, 300), "link": u, "date": d, "desc": clean_text(desc), "image": img, "publisher": ""}
+
+    with cf.ThreadPoolExecutor(8) as ex:
+        return [r for r in ex.map(one, links) if r]
+
+
 def item_id(link):
     return hashlib.sha1(link.encode()).hexdigest()[:12]
 
@@ -165,7 +227,7 @@ def load(path, default):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--days", type=int, default=14)
-    ap.add_argument("--max", type=int, default=20, help="每个信源最多取几篇")
+    ap.add_argument("--max", type=int, default=50, help="每个信源最多取几篇")
     args = ap.parse_args()
 
     cfg = json.loads((ROOT / "scripts" / "sources.json").read_text("utf-8"))
@@ -177,6 +239,8 @@ def main():
 
     def fetch_source(src):
         try:
+            if src.get("type") == "html":
+                return src, parse_html_list(src, known), None
             return src, parse_feed(get(src["url"], timeout=src.get("timeout", 20))), None
         except Exception as e:  # noqa
             return src, [], str(e)[:120]

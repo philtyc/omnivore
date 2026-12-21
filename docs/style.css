@@ -104,6 +104,9 @@ main { max-width: 1320px; margin: 0 auto; padding: 0 var(--pad); }
   margin-bottom: 8px;
 }
 .meta .src { color: var(--ink); font-weight: 600; }
+.meta button.src { font: inherit; letter-spacing: inherit; text-transform: inherit; color: var(--ink); font-weight: 600; background: none; border: 0; padding: 0; cursor: pointer; }
+.meta button.src:hover { text-decoration: underline; text-underline-offset: 3px; }
+.meta .lang { font-family: var(--hei); letter-spacing: .04em; text-transform: none; color: var(--ink-3); margin-left: -4px; }
 .meta .dot { width: 3px; height: 3px; border-radius: 50%; background: var(--ink-3); }
 .meta .flag { color: var(--hl-ink); background: var(--hl); padding: 2px 6px 1px; letter-spacing: .06em; font-family: var(--hei); font-size: 10.5px; text-transform: none; font-weight: 500; }
 
@@ -161,6 +164,23 @@ a.fig:hover img { transform: scale(1.025); }
 .foot-brand { font-family: var(--song); font-weight: 600; font-size: 22px; color: var(--ink); margin-bottom: 10px; }
 .foot-brand span { font-family: var(--futura); font-weight: 500; font-size: 11px; letter-spacing: .3em; text-transform: uppercase; margin-left: 10px; }
 .foot p { margin: 6px 0; max-width: 900px; }
+.foot-dir { margin: 4px 0 18px; }
+.dir-row { display: grid; grid-template-columns: 84px 1fr; gap: 12px; padding: 7px 0; border-bottom: 1px solid var(--rule); line-height: 1.7; }
+.dir-row b { color: var(--ink); font-weight: 600; }
+.dir-row a { color: var(--ink-2); text-decoration: none; }
+.dir-row a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+.dir-row i { font-style: normal; font-size: 10px; color: var(--ink-3); border: 1px solid var(--rule); border-radius: 3px; padding: 0 3px; margin-left: 4px; vertical-align: 1px; }
+.dir-row em { font-style: normal; color: var(--ink-3); margin: 0 8px; }
+
+/* —— 本栏来源 —— */
+.src-line { display: flex; align-items: baseline; gap: 14px; margin: -10px 0 26px; }
+.src-lab { flex: none; font-size: 12px; color: var(--ink-3); letter-spacing: .08em; }
+.src-list { display: flex; flex-wrap: wrap; gap: 6px 18px; }
+.src-list button { font: inherit; font-size: 13px; color: var(--ink-2); background: none; border: 0; padding: 0 0 2px; cursor: pointer; border-bottom: 1px solid transparent; }
+.src-list button sup { font-family: var(--futura); font-size: 9.5px; color: var(--ink-3); margin-left: 2px; }
+.src-list button:hover { color: var(--ink); }
+.src-list button.on { color: var(--ink); font-weight: 600; border-bottom-color: var(--ink); }
+.sec-head .h-src { font-weight: 400; color: var(--ink-2); }
 
 
 /* —— 深色：跟随手机/电脑的深色模式，也可以手动切换 —— */
@@ -220,6 +240,12 @@ html[data-theme="dark"] .more:hover { color: #131313; }
   .card .title { font-size: 19px; }
   .tab { padding: 15px 0 13px; font-size: 14px; }
   .tabs { gap: 20px; }
+  .src-line { flex-direction: column; gap: 6px; margin-top: -8px; }
+  .src-list { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; gap: 16px; padding-bottom: 2px;
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent); }
+  .src-list::-webkit-scrollbar { display: none; }
+  .src-list button { flex: none; }
+  .dir-row { grid-template-columns: 1fr; gap: 2px; }
 }
 
 /* 深浅色切换时的过渡（只在切换那一刻开启，平时不影响性能） */

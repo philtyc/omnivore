@@ -6,6 +6,7 @@
 用法：python3 scripts/build.py
 """
 import json
+from urllib.parse import urlparse
 import re
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -89,7 +90,7 @@ def main():
             show.append({
                 "id": it["id"], "s": it["source"], "c": it["cat"], "f": it["focus"],
                 "u": it["link"], "d": it["date"][:16], "img": it.get("image", ""),
-                "t": it["title_zh"], "z": it["summary_zh"], "o": it["title"] if it.get("lang") != "zh" else "",
+                "t": it["title_zh"], "z": it["summary_zh"], "o": it["title"] if it.get("lang") != "zh" else "", "l": it.get("lang", "en"),
             })
 
     out = {
@@ -99,6 +100,11 @@ def main():
         "cats": cfg["categories"],
         "focus": [{"id": f["id"], "name": f["name"]} for f in cfg["focus"]],
         "sources": len({s["s"] for s in show}),
+        # 信源目录：网页底部的信源表、分类下的「本栏来源」用
+        "dir": [{"n": x["name"], "c": x["cat"], "l": x.get("lang", "en"),
+                 "h": x.get("home") or "https://" + urlparse(x["url"]).netloc.removeprefix("www.")}
+                for x in cfg["sources"] if not x.get("gnews")],
+        "search": [x["name"].split("·")[-1].strip() for x in cfg["sources"] if x.get("gnews")],
         "items": show,
     }
     (ROOT / "docs").mkdir(exist_ok=True)

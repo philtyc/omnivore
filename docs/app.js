@@ -5,6 +5,10 @@
   const catName = Object.fromEntries(D.cats.map(c => [c.id, c.name]));
   const focusName = Object.fromEntries(D.focus.map(f => [f.id, f.name]));
   const byId = Object.fromEntries(D.items.map(i => [i.id, i]));
+  const DIR = D.dir || [];
+  const dirNames = new Set(DIR.map(x => x.n));
+  const NEWS = "~news"; // 新闻搜索带来的零散媒体，合成一组
+  const LANG = { zh: "中文原文", ja: "译自日文", en: "译自英文" };
   D.items.forEach(i => { i.t0 = new Date(i.d + "Z"); });
   D.items.sort((a, b) => b.t0 - a.t0);
 
@@ -48,7 +52,8 @@
 
   function meta(i, withDate) {
     const flags = i.f.map(f => `<span class="flag">${esc(focusName[f] || f)}</span>`).join("");
-    return `<div class="meta"><span class="src">${esc(i.s)}</span><span class="dot"></span><span>${esc(catName[i.c] || "")}</span>` +
+    const lang = LANG[i.l || (i.o ? "en" : "zh")] || "译自外文";
+    return `<div class="meta"><button class="src" data-src="${esc(i.s)}" title="只看 ${esc(i.s)}">${esc(i.s)}</button><span class="lang">${lang}</span><span class="dot"></span><span>${esc(catName[i.c] || "")}</span>` +
       `<span class="dot"></span><span>${withDate ? md(i.t0) + " " : ""}${hm(i.t0)}</span>${flags}</div>`;
   }
   function fig(i) {
@@ -81,7 +86,26 @@
       `</div>`;
   }
 
-  let list = [], shown = 0, key = "all";
+  let list = [], shown = 0, key = "all", src = "";
+  const parseHash = () => {
+    const h = location.hash.slice(1), k = h.indexOf("/");
+    return k < 0 ? [decodeURIComponent(h) || "all", ""] : [decodeURIComponent(h.slice(0, k)) || "all", decodeURIComponent(h.slice(k + 1))];
+  };
+  const go = (k, s) => { location.hash = k === "all" && !s ? "" : encodeURIComponent(k) + (s ? "/" + encodeURIComponent(s) : ""); };
+  const srcLabel = s => (s === NEWS ? "新闻搜索" : s);
+
+  // 「本栏来源」：这一栏的文章来自哪几家，点一下只看这一家
+  function srcLine(base) {
+    const n = {};
+    base.forEach(i => { const k = dirNames.has(i.s) ? i.s : NEWS; n[k] = (n[k] || 0) + 1; });
+    const names = Object.keys(n).filter(k => k !== NEWS).sort((a, b) => n[b] - n[a] || a.localeCompare(b));
+    if (n[NEWS]) names.push(NEWS);
+    if (!names.length) return "";
+    const lab = key === "all" ? "全部来源" : key.startsWith("f:") ? "来源" : "本栏来源";
+    const btn = (k, text, c) => `<button class="${src === k ? "on" : ""}" data-src="${esc(k)}">${esc(text)}<sup>${c}</sup></button>`;
+    return `<div class="src-line"><span class="src-lab">${lab}</span><div class="src-list">` +
+      btn("", "全部", base.length) + names.map(k => btn(k, srcLabel(k), n[k])).join("") + `</div></div>`;
+  }
   function renderFeed(reset) {
     const box = $("#feed");
     if (reset) { box.innerHTML = ""; shown = 0; }
@@ -113,18 +137,23 @@
     $("#more").hidden = shown >= list.length;
   }
 
-  function select(k) {
+  function select(k, s) {
     key = tabs.concat(focusTabs).some(t => t.key === k) ? k : "all";
     document.querySelectorAll(".tab").forEach(b => b.classList.toggle("on", b.dataset.k === key));
     if (key === "all") list = D.items;
     else if (key.startsWith("f:")) list = D.items.filter(i => i.f.includes(key.slice(2)));
     else list = D.items.filter(i => i.c === key);
-    $("#picks").style.display = key === "all" ? "" : "none";
-    if (key === "all") renderPicks();
+    const base = list;
+    src = s && base.some(i => (s === NEWS ? !dirNames.has(i.s) : i.s === s)) ? s : "";
+    if (src) list = base.filter(i => (src === NEWS ? !dirNames.has(i.s) : i.s === src));
+    const showPicks = key === "all" && !src;
+    $("#picks").style.display = showPicks ? "" : "none";
+    if (showPicks) renderPicks();
     renderFeed(true);
-    const head = key === "all" ? null : (tabs.concat(focusTabs).find(t => t.key === key) || {}).label;
-    if (head) $("#feed").insertAdjacentHTML("afterbegin", `<div class="sec-head"><h2>${esc(head)}</h2><span class="en">${list.length} 篇</span></div>`);
-    else $("#feed").insertAdjacentHTML("afterbegin", `<div class="sec-head"><h2>全部内容</h2><span class="en">All Stories</span></div>`);
+    const head = key === "all" ? "全部内容" : (tabs.concat(focusTabs).find(t => t.key === key) || {}).label;
+    const sub = src || key !== "all" ? `${list.length} 篇` : "All Stories";
+    $("#feed").insertAdjacentHTML("afterbegin",
+      `<div class="sec-head"><h2>${esc(head)}${src ? `<span class="h-src"> · ${esc(srcLabel(src))}</span>` : ""}</h2><span class="en">${sub}</span></div>` + srcLine(base));
     // 只横向滚动导航本身，把选中的标签带进可见区
     const bar = $("#tabs"), active = bar.querySelector(".tab.on");
     if (active) {
@@ -138,12 +167,28 @@
   $("#tabs").addEventListener("click", e => {
     const b = e.target.closest(".tab");
     if (!b) return;
-    location.hash = b.dataset.k === "all" ? "" : b.dataset.k;
-    if (b.dataset.k === "all") select("all");
+    go(b.dataset.k, "");
+    if (b.dataset.k === "all") select("all", "");
+    toTop();
+  });
+  function toTop() {
     const top = document.querySelector(".tabs-bar").offsetTop;
     if (window.scrollY > top) window.scrollTo({ top, behavior: "smooth" });
+  }
+  // 点「本栏来源」里的网站名，或文章上的网站名：只看这一家
+  document.addEventListener("click", e => {
+    const b = e.target.closest(".src-line button, .meta .src");
+    if (!b) return;
+    if (b.closest(".src-line")) { go(key, b.dataset.src || ""); return; }
+    // 文章上的网站名：在当前栏里只看这一家（关注栏则回到全部）；再点一次取消
+    const s = dirNames.has(b.dataset.src) ? b.dataset.src : NEWS;
+    const k = key.startsWith("f:") ? "all" : key;
+    const next = s === src && k === key ? "" : s;
+    if (k === "all" && !next) { history.replaceState(null, "", location.pathname); select("all", ""); }
+    else go(k, next);
+    toTop();
   });
-  window.addEventListener("hashchange", () => select(decodeURIComponent(location.hash.slice(1)) || "all"));
+  window.addEventListener("hashchange", () => select(...parseHash()));
   // 图片加载失败：换成同尺寸的占位块（来源名）
   document.addEventListener("error", e => {
     const img = e.target;
@@ -164,6 +209,16 @@
   window.addEventListener("resize", edges);
   $("#more").addEventListener("click", () => renderFeed(false));
 
-  $("#foot-sources").textContent = "信源：" + [...new Set(D.items.map(i => i.s))].join(" · ");
-  select(decodeURIComponent(location.hash.slice(1)) || "all");
+  // 底部信源表：按分类列出，点名字去对方网站
+  if (DIR.length) {
+    $("#foot-sources").innerHTML = D.cats.map(c => {
+      const xs = DIR.filter(x => x.c === c.id);
+      return xs.length ? `<div class="dir-row"><b>${esc(c.name)}</b><span>` +
+        xs.map(x => `<a href="${esc(x.h)}" target="_blank" rel="noopener">${esc(x.n)}</a>${x.l !== "en" ? `<i>${x.l === "zh" ? "中" : "日"}</i>` : ""}`).join("<em>·</em>") +
+        `</span></div>` : "";
+    }).join("") + (D.search && D.search.length ? `<div class="dir-row"><b>新闻搜索</b><span>${D.search.map(esc).join("、")} 相关报道，来自 Google 新闻</span></div>` : "");
+  } else {
+    $("#foot-sources").textContent = "信源：" + [...new Set(D.items.map(i => i.s))].join(" · ");
+  }
+  select(...parseHash());
 })();

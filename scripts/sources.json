@@ -77,6 +77,35 @@
       "cat": "fashion"
     },
     {
+      "name": "Vogue Business",
+      "type": "html",
+      "url": "https://www.vogue.com/business",
+      "base": "https://www.vogue.com",
+      "link_re": "/article/[a-z0-9-]+",
+      "scan": 30,
+      "cat": "fashion",
+      "home": "https://www.vogue.com/business"
+    },
+    {
+      "name": "Jing Daily",
+      "url": "https://jingdaily.com/api/rss",
+      "cat": "fashion"
+    },
+    {
+      "name": "LADYMAX",
+      "type": "html",
+      "url": "https://news.ladymax.cn/",
+      "base": "https://news.ladymax.cn",
+      "link_re": "https?://news\\.ladymax\\.cn/20\\d{4}/\\d{2}-\\d+\\.html",
+      "encoding": "gb18030",
+      "sort_desc": true,
+      "scan": 30,
+      "cat": "fashion",
+      "lang": "zh",
+      "title_split": "_",
+      "img_re": "https?://images\\.ladymax\\.cn/userup/[^\\\"' >]+\\.(?:jpe?g|png|webp)"
+    },
+    {
       "name": "Monocle",
       "url": "https://monocle.com/feed/",
       "cat": "life"
@@ -154,11 +183,6 @@
       "cat": "auto"
     },
     {
-      "name": "Runner's World",
-      "url": "https://www.runnersworld.com/rss/all.xml/",
-      "cat": "sport"
-    },
-    {
       "name": "Outside",
       "url": "https://www.outsideonline.com/feed/",
       "cat": "sport"
@@ -179,7 +203,8 @@
       "cat": "tech",
       "focus": "acquired",
       "max": 2,
-      "days": 90
+      "days": 90,
+      "home": "https://www.acquired.fm"
     },
     {
       "name": "新闻搜索 · 藤原浩",
