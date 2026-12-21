@@ -310,7 +310,8 @@
       "url": "https://huggingface.co/blog/feed.xml",
       "home": "https://huggingface.co/blog",
       "cat": "ai",
-      "max": 5
+      "max": 5,
+      "timeout": 45
     },
     {
       "name": "量子位",
@@ -324,7 +325,8 @@
       "url": "https://www.milkkarten.net/feed",
       "cat": "social",
       "max": 4,
-      "days": 30
+      "days": 30,
+      "timeout": 45
     },
     {
       "name": "ICYMI",
@@ -402,5 +404,8 @@
       "max": 6,
       "gnews": true
     }
+  ],
+  "dropped": [
+    "Runner's World"
   ]
 }

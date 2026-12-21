@@ -22,6 +22,19 @@ def load(p, default):
     return json.loads(p.read_text("utf-8")) if p.exists() else default
 
 
+def big_img(u):
+    """有些信源的订阅源只给缩略图，换成同一张图的大尺寸地址。"""
+    if not u:
+        return u
+    if "autocar.co.uk/sites/" in u:  # 190px 缩略图 → 原图
+        u = re.sub(r"/styles/[^/]+/public/", "/", u).split("?")[0]
+    elif "fashionsnap-assets.com/asset/" in u:  # 300×300 方形裁切 → 1200 宽原比例
+        u = re.sub(r"fit=crop,width=\d+,height=\d+", "width=1200", u)
+    elif "monocle.com/wp-content/uploads/" in u and ("resize=" in u or "w=" in u):
+        u = u.split("?")[0] + "?w=1200"
+    return u
+
+
 def en_dek(t, n=230):
     """英文原文自带的简介：去掉 WordPress 的「The post … appeared first on …」，太长就截到句号。"""
     t = re.split(r"\s*The post .{0,200}? appeared first on", t)[0].strip()
@@ -103,13 +116,16 @@ def main():
     latest = max(picks) if picks else None
     pick_ids = picks.get(latest, []) if latest else []
 
+    dropped = set(cfg.get("dropped", []))
     show = []
     for it in keep:
+        if it.get("source") in dropped:
+            continue
         age = now - datetime.fromisoformat(it["date"])
         if age <= timedelta(days=SHOW_DAYS) or (it["focus"] and age <= timedelta(days=FOCUS_DAYS)) or it["id"] in pick_ids:
             show.append({
                 "id": it["id"], "s": it["source"], "c": it["cat"], "f": it["focus"],
-                "u": it["link"], "d": it["date"][:16], "img": it.get("image", ""),
+                "u": it["link"], "d": it["date"][:16], "img": big_img(it.get("image", "")),
                 "t": it["title_zh"], "z": it["summary_zh"], "o": it["title"] if it.get("lang") != "zh" else "", "l": it.get("lang", "en"),
                 "te": it.get("title_en") or (it["title"] if it.get("lang", "en") == "en" else ""),
                 "ze": it.get("summary_en") or (en_dek(it.get("desc", "")) if it.get("lang", "en") == "en" else ""),
