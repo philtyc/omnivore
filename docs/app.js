@@ -280,8 +280,8 @@
     if (DIR.length) {
       $("#foot-sources").innerHTML = D.cats.map(c => {
         const xs = DIR.filter(x => x.c === c.id);
-        return xs.length ? `<div class="dir-row"><b>${esc(catName(c.id))}</b><span>` +
-          xs.map(x => `<a href="${esc(x.h)}" target="_blank" rel="noopener">${esc(x.n)}</a>${t().tag[x.l] ? `<i>${t().tag[x.l]}</i>` : ""}`).join("<em>·</em>") +
+        return xs.length ? `<div class="dir-row"><b>${esc(catName(c.id))}</b><span class="dir-list">` +
+          xs.map(x => `<span class="dir-item"><a href="${esc(x.h)}" target="_blank" rel="noopener">${esc(x.n)}</a>${t().tag[x.l] ? `<i>${t().tag[x.l]}</i>` : ""}</span>`).join("") +
           `</span></div>` : "";
       }).join("") + (D.search && D.search.length ? `<div class="dir-row"><b>${t().searchRow}</b><span>${esc(t().searchText(D.search.map(s => {
         const f = D.focus.find(f => f.name === s || f.en === s); return f ? focusName(f.id) : s;

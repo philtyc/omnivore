@@ -170,7 +170,10 @@ a.fig:hover img { transform: scale(1.025); }
 .dir-row a { color: var(--ink-2); text-decoration: none; }
 .dir-row a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
 .dir-row i { font-style: normal; font-size: 10px; color: var(--ink-3); border: 1px solid var(--rule); border-radius: 3px; padding: 0 3px; margin-left: 4px; vertical-align: 1px; }
-.dir-row em { font-style: normal; color: var(--ink-3); margin: 0 8px; }
+.dir-row em { font-style: normal; color: var(--ink-3); margin: 0 4px; }
+.dir-item { white-space: nowrap; }
+/* 媒体名之间只用留白分隔，换行时不会出现行首的「·」 */
+.dir-list { display: flex; flex-wrap: wrap; gap: 0 16px; }
 
 /* —— 本栏来源 —— */
 .src-line { display: flex; align-items: baseline; gap: 14px; margin: -10px 0 26px; }
@@ -283,4 +286,10 @@ body.lang-en .empty { font-family: var(--fut-h); }
   .mast-top-r { gap: 6px; }
   .seg button { padding: 5px 6px; }
   .seg-lang button { min-width: 26px; }
+}
+
+/* 很窄的屏幕（如 iPhone SE）：日期一行，开关换到下一行靠右 */
+@media (max-width: 360px) {
+  .mast-top { flex-wrap: wrap; row-gap: 8px; }
+  .mast-top-r { margin-left: auto; }
 }
