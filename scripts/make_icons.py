@@ -31,9 +31,8 @@ def icon(size):
     return im.resize((size, size), Image.LANCZOS)
 
 
-for n, name in [(180, "apple-touch-icon.png"), (512, "icon-512.png"), (192, "icon-192.png"), (32, "favicon-32.png")]:
-    icon(n).save(OUT / name)
-icon(64).save(OUT / "favicon.ico", sizes=[(16, 16), (32, 32), (48, 48), (64, 64)])
+# 网站图标已换成设计好的「O.」图标（来自 omnivore-type/O-period），这里不再生成，避免覆盖。
+# 旧的「杂」字图标备份在 archive/icons-v1-杂/。
 
 # 分享预览图 1200×630
 W, H = 1200, 630
