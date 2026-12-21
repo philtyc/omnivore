@@ -5,6 +5,8 @@
   --ink-3: #8f8f8f;
   --rule: #e4e4e4;
   --accent: #e3b505;
+  --hl: #f3e4a6;
+  --hl-ink: #3b3206;
   --paper-a: rgba(255, 255, 255, .94);
   --fig: #f1f1f1;
   --futura: "Futura", "Futura PT", "Century Gothic", "Avenir Next", "Helvetica Neue", sans-serif;
@@ -92,7 +94,7 @@ main { max-width: 1320px; margin: 0 auto; padding: 0 var(--pad); }
 }
 .meta .src { color: var(--ink); font-weight: 600; }
 .meta .dot { width: 3px; height: 3px; border-radius: 50%; background: var(--ink-3); }
-.meta .flag { color: #141414; background: var(--accent); padding: 2px 6px 1px; letter-spacing: .1em; font-family: var(--hei); font-size: 10.5px; text-transform: none; font-weight: 600; }
+.meta .flag { color: var(--hl-ink); background: var(--hl); padding: 2px 6px 1px; letter-spacing: .06em; font-family: var(--hei); font-size: 10.5px; text-transform: none; font-weight: 500; }
 
 .title { font-family: var(--song); font-weight: 600; letter-spacing: 0; margin: 0; }
 .title a { background-image: linear-gradient(var(--ink), var(--ink)); background-size: 0 1px; background-repeat: no-repeat; background-position: 0 100%; transition: background-size .25s; }
@@ -110,7 +112,7 @@ a.fig:hover img { transform: scale(1.025); }
 .lead .title { font-size: clamp(26px, 3.2vw, 40px); line-height: 1.28; }
 .lead .sum { font-size: 16px; line-height: 1.8; }
 .lead-body { display: flex; flex-direction: column; justify-content: center; }
-.num { font-family: var(--futura); font-weight: 600; font-size: 13px; letter-spacing: .1em; color: var(--ink); display: inline-block; margin-bottom: 12px; }
+.num { font-family: var(--futura); font-weight: 600; font-size: 13px; letter-spacing: .1em; color: var(--ink); display: inline-block; align-self: flex-start; margin-bottom: 12px; padding: 0 3px 0 2px; background: linear-gradient(transparent 52%, var(--hl) 52%, var(--hl) 92%, transparent 92%); }
 
 .pick-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; }
 .pick { padding: 26px 22px 28px 0; border-bottom: 1px solid var(--rule); }
@@ -150,10 +152,10 @@ a.fig:hover img { transform: scale(1.025); }
 
 /* —— 深色：跟随手机/电脑的深色模式，也可以手动切换 —— */
 @media (prefers-color-scheme: dark) {
-  html:not([data-theme="light"]) { --paper: #131313; --paper-a: rgba(19,19,19,.94); --ink: #f1efea; --ink-2: #b8b5ae; --ink-3: #7f7c76; --rule: #2d2c2a; --fig: #222220; color-scheme: dark; }
+  html:not([data-theme="light"]) { --paper: #131313; --paper-a: rgba(19,19,19,.94); --ink: #f1efea; --ink-2: #b8b5ae; --ink-3: #7f7c76; --rule: #2d2c2a; --fig: #222220; --hl: #4d4216; --hl-ink: #f1df98; color-scheme: dark; }
   html:not([data-theme="light"]) .more:hover { color: #131313; }
 }
-html[data-theme="dark"] { --paper: #131313; --paper-a: rgba(19,19,19,.94); --ink: #f1efea; --ink-2: #b8b5ae; --ink-3: #7f7c76; --rule: #2d2c2a; --fig: #222220; color-scheme: dark; }
+html[data-theme="dark"] { --paper: #131313; --paper-a: rgba(19,19,19,.94); --ink: #f1efea; --ink-2: #b8b5ae; --ink-3: #7f7c76; --rule: #2d2c2a; --fig: #222220; --hl: #4d4216; --hl-ink: #f1df98; color-scheme: dark; }
 html[data-theme="dark"] .more:hover { color: #131313; }
 .mode { background: none; border: 0; padding: 0; cursor: pointer; color: inherit; font: inherit; letter-spacing: inherit; text-transform: inherit; }
 .mode:hover { color: var(--ink); }
