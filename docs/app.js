@@ -18,12 +18,9 @@
   // 刊头
   const now = new Date();
   $("#today").textContent = `${now.getFullYear()}.${pad(now.getMonth() + 1)}.${pad(now.getDate())} · ${WEEK[now.getDay()]}`;
-  const oldest = D.items.reduce((m, i) => (i.t0 < m ? i.t0 : m), now);
-  const recent = D.items.filter(i => now - i.t0 < 15 * 864e5);
-  const from = recent.reduce((m, i) => (i.t0 < m ? i.t0 : m), now);
-  $("#stats").innerHTML =
-    `<span><b>${D.items.length}</b> 篇</span><span>覆盖 <b>${md(from)} — ${md(now)}</b></span>` +
-    `<span>来自 <b>${D.sources}</b> 个信源</span><span>更新于 <b>${esc(D.built)}</b></span>`;
+  // 只显示更新时间：Update: yymmdd hh:mm
+  const bt = /(\d{2})(\d{2})-(\d{2})-(\d{2}) (\d{2}:\d{2})/.exec(D.built);
+  $("#stats").innerHTML = `<span>Update: <b>${bt ? bt[2] + bt[3] + bt[4] + " " + bt[5] : esc(D.built)}</b></span>`;
 
   // 导航
   const count = f => D.items.filter(f).length;

@@ -9,7 +9,7 @@
   --fig: #f1f1f1;
   --futura: "Futura", "Futura PT", "Century Gothic", "Avenir Next", "Helvetica Neue", sans-serif;
   --helv: "Helvetica Neue", Helvetica, Arial, "PingFang SC", "Hiragino Sans GB", sans-serif;
-  --song: "Songti SC", "STSong", "Noto Serif SC", "Source Han Serif SC", "SimSun", serif;
+  --song: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Source Han Sans SC", "Microsoft YaHei", sans-serif;
   --hei: "Helvetica Neue", Helvetica, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
   --pad: clamp(18px, 4vw, 56px);
 }
@@ -81,7 +81,7 @@ main { max-width: 1320px; margin: 0 auto; padding: 0 var(--pad); }
   display: flex; align-items: baseline; justify-content: space-between; gap: 16px;
   margin: clamp(32px, 6vw, 56px) 0 22px; padding-bottom: 10px; border-bottom: 1px solid var(--ink);
 }
-.sec-head h2 { margin: 0; font-family: var(--song); font-weight: 900; font-size: clamp(24px, 3vw, 32px); letter-spacing: .04em; }
+.sec-head h2 { margin: 0; font-family: var(--song); font-weight: 600; font-size: clamp(24px, 3vw, 32px); letter-spacing: .04em; }
 .sec-head .en { font-family: var(--futura); font-size: 11px; letter-spacing: .24em; text-transform: uppercase; color: var(--ink-3); }
 
 /* —— 元信息行 —— */
@@ -94,7 +94,7 @@ main { max-width: 1320px; margin: 0 auto; padding: 0 var(--pad); }
 .meta .dot { width: 3px; height: 3px; border-radius: 50%; background: var(--ink-3); }
 .meta .flag { color: #141414; background: var(--accent); padding: 2px 6px 1px; letter-spacing: .1em; font-family: var(--hei); font-size: 10.5px; text-transform: none; font-weight: 600; }
 
-.title { font-family: var(--song); font-weight: 700; letter-spacing: .01em; margin: 0; }
+.title { font-family: var(--song); font-weight: 600; letter-spacing: 0; margin: 0; }
 .title a { background-image: linear-gradient(var(--ink), var(--ink)); background-size: 0 1px; background-repeat: no-repeat; background-position: 0 100%; transition: background-size .25s; }
 .title a:hover { background-size: 100% 1px; }
 .orig { font-family: var(--helv); font-style: italic; font-size: 12.5px; line-height: 1.45; color: var(--ink-3); margin: 6px 0 0; }
@@ -110,7 +110,7 @@ a.fig:hover img { transform: scale(1.025); }
 .lead .title { font-size: clamp(26px, 3.2vw, 40px); line-height: 1.28; }
 .lead .sum { font-size: 16px; line-height: 1.8; }
 .lead-body { display: flex; flex-direction: column; justify-content: center; }
-.num { font-family: var(--futura); font-weight: 600; font-size: 13px; letter-spacing: .1em; color: var(--ink); display: inline-block; border-top: 3px solid var(--accent); padding-top: 6px; margin-bottom: 14px; }
+.num { font-family: var(--futura); font-weight: 600; font-size: 13px; letter-spacing: .1em; color: var(--ink); display: inline-block; margin-bottom: 12px; }
 
 .pick-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; }
 .pick { padding: 26px 22px 28px 0; border-bottom: 1px solid var(--rule); }
@@ -125,7 +125,7 @@ a.fig:hover img { transform: scale(1.025); }
   display: flex; align-items: baseline; gap: 14px; margin: 40px 0 0; padding: 0 0 10px; border-bottom: 1px solid var(--ink);
   font-family: var(--futura); text-transform: uppercase; letter-spacing: .18em; font-size: 11px; color: var(--ink-3);
 }
-.day-head b { font-family: var(--song); font-size: 22px; letter-spacing: .04em; color: var(--ink); font-weight: 900; text-transform: none; }
+.day-head b { font-family: var(--song); font-size: 20px; letter-spacing: .02em; color: var(--ink); font-weight: 600; text-transform: none; }
 .grid { display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 36px; }
 .card { padding: 24px 0 26px; border-bottom: 1px solid var(--rule); }
 .card .title { font-size: 19px; line-height: 1.45; }
@@ -143,7 +143,7 @@ a.fig:hover img { transform: scale(1.025); }
 .more[hidden] { display: none; }
 
 .foot { max-width: 1320px; margin: 56px auto 0; padding: 26px var(--pad) 60px; border-top: 3px double var(--ink); color: var(--ink-3); font-size: 12.5px; }
-.foot-brand { font-family: var(--song); font-weight: 900; font-size: 22px; color: var(--ink); margin-bottom: 10px; }
+.foot-brand { font-family: var(--song); font-weight: 600; font-size: 22px; color: var(--ink); margin-bottom: 10px; }
 .foot-brand span { font-family: var(--futura); font-weight: 500; font-size: 11px; letter-spacing: .3em; text-transform: uppercase; margin-left: 10px; }
 .foot p { margin: 6px 0; max-width: 900px; }
 
