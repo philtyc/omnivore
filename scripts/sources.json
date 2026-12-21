@@ -2,50 +2,70 @@
   "categories": [
     {
       "id": "fashion",
-      "name": "时尚潮流"
+      "name": "时尚潮流",
+      "en": "Fashion"
     },
     {
       "id": "life",
-      "name": "生活方式"
+      "name": "生活方式",
+      "en": "Living"
+    },
+    {
+      "id": "ai",
+      "name": "AI",
+      "en": "AI"
     },
     {
       "id": "tech",
-      "name": "科技 AI"
+      "name": "科技",
+      "en": "Tech"
+    },
+    {
+      "id": "social",
+      "name": "社交媒体",
+      "en": "Social"
     },
     {
       "id": "auto",
-      "name": "汽车"
+      "name": "汽车",
+      "en": "Motoring"
     },
     {
       "id": "sport",
-      "name": "运动户外"
+      "name": "运动户外",
+      "en": "Outdoors"
     }
   ],
   "focus": [
     {
       "id": "fujiwara",
       "name": "藤原浩",
-      "pattern": "fujiwara|藤原ヒロシ|藤原浩|fragment design|フラグメント|闪电标"
+      "pattern": "fujiwara|藤原ヒロシ|藤原浩|fragment design|フラグメント|闪电标",
+      "en": "Hiroshi Fujiwara"
     },
     {
       "id": "nike",
       "name": "Nike",
-      "pattern": "\\bnike\\b|耐克|ナイキ|\\bjordan brand\\b|air jordan"
+      "pattern": "\\bnike\\b|耐克|ナイキ|\\bjordan brand\\b|air jordan",
+      "en": "Nike"
     },
     {
       "id": "on",
       "name": "On",
-      "pattern": "\\bon running\\b|\\bon holding\\b|昂跑|cloudmonster|cloudsurfer|cloudtilt|\\bonrunning\\b"
+      "pattern": "\\bon running\\b|\\bon holding\\b|昂跑|cloudmonster|cloudsurfer|cloudtilt|\\bonrunning\\b",
+      "en": "On"
     },
     {
       "id": "acquired",
       "name": "Acquired",
-      "pattern": "\\bacquired podcast\\b|\\bacquired\\.fm\\b"
+      "pattern": "\\bacquired podcast\\b|\\bacquired\\.fm\\b",
+      "en": "Acquired"
     },
     {
       "id": "system",
       "name": "System",
-      "pattern": "system magazine|system mag\\b"
+      "pattern": "system magazine|system mag\\b",
+      "en": "System"
     }
   ],
   "sources": [
@@ -196,6 +216,148 @@
       "name": "Gear Patrol",
       "url": "https://www.gearpatrol.com/feed/",
       "cat": "sport"
+    },
+    {
+      "name": "Every",
+      "url": "https://every.to/context-window/feed",
+      "home": "https://every.to",
+      "cat": "ai",
+      "max": 3
+    },
+    {
+      "name": "Every",
+      "url": "https://every.to/vibe-check/feed",
+      "home": "https://every.to",
+      "cat": "ai",
+      "max": 3
+    },
+    {
+      "name": "Every",
+      "url": "https://every.to/chain-of-thought/feed",
+      "home": "https://every.to",
+      "cat": "ai",
+      "max": 3
+    },
+    {
+      "name": "Every",
+      "url": "https://every.to/also-true-for-humans/feed",
+      "home": "https://every.to",
+      "cat": "ai",
+      "max": 3
+    },
+    {
+      "name": "Every",
+      "url": "https://every.to/source-code/feed",
+      "home": "https://every.to",
+      "cat": "ai",
+      "max": 3
+    },
+    {
+      "name": "Latent Space",
+      "url": "https://www.latent.space/feed",
+      "cat": "ai",
+      "max": 4
+    },
+    {
+      "name": "Interconnects",
+      "url": "https://www.interconnects.ai/feed",
+      "cat": "ai",
+      "max": 3
+    },
+    {
+      "name": "One Useful Thing",
+      "url": "https://www.oneusefulthing.org/feed",
+      "cat": "ai",
+      "max": 3,
+      "days": 30
+    },
+    {
+      "name": "Import AI",
+      "url": "https://importai.substack.com/feed",
+      "cat": "ai",
+      "max": 3,
+      "days": 30
+    },
+    {
+      "name": "Simon Willison",
+      "url": "https://simonwillison.net/atom/entries/",
+      "home": "https://simonwillison.net",
+      "cat": "ai",
+      "max": 6
+    },
+    {
+      "name": "The Decoder",
+      "url": "https://the-decoder.com/feed/",
+      "cat": "ai",
+      "max": 10
+    },
+    {
+      "name": "OpenAI",
+      "url": "https://openai.com/news/rss.xml",
+      "home": "https://openai.com/news",
+      "cat": "ai",
+      "max": 5
+    },
+    {
+      "name": "Google DeepMind",
+      "url": "https://deepmind.google/blog/rss.xml",
+      "home": "https://deepmind.google/blog",
+      "cat": "ai",
+      "max": 5
+    },
+    {
+      "name": "Hugging Face",
+      "url": "https://huggingface.co/blog/feed.xml",
+      "home": "https://huggingface.co/blog",
+      "cat": "ai",
+      "max": 5
+    },
+    {
+      "name": "量子位",
+      "url": "https://www.qbitai.com/feed",
+      "cat": "ai",
+      "lang": "zh",
+      "max": 10
+    },
+    {
+      "name": "Link in Bio",
+      "url": "https://www.milkkarten.net/feed",
+      "cat": "social",
+      "max": 4,
+      "days": 30
+    },
+    {
+      "name": "ICYMI",
+      "url": "https://liahaberman.substack.com/feed",
+      "home": "https://liahaberman.substack.com",
+      "cat": "social",
+      "max": 4,
+      "days": 30
+    },
+    {
+      "name": "Embedded",
+      "url": "https://embedded.substack.com/feed",
+      "cat": "social",
+      "max": 4
+    },
+    {
+      "name": "Garbage Day",
+      "url": "https://www.garbageday.email/feed",
+      "cat": "social",
+      "max": 5
+    },
+    {
+      "name": "Social Media Today",
+      "url": "https://www.socialmediatoday.com/feeds/news/",
+      "home": "https://www.socialmediatoday.com",
+      "cat": "social",
+      "max": 10
+    },
+    {
+      "name": "Tubefilter",
+      "url": "https://www.tubefilter.com/feed/",
+      "cat": "social",
+      "max": 8
     },
     {
       "name": "Acquired",

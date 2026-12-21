@@ -22,6 +22,17 @@ def load(p, default):
     return json.loads(p.read_text("utf-8")) if p.exists() else default
 
 
+def en_dek(t, n=230):
+    """英文原文自带的简介：去掉 WordPress 的「The post … appeared first on …」，太长就截到句号。"""
+    t = re.split(r"\s*The post .{0,200}? appeared first on", t)[0].strip()
+    t = re.sub(r"\s*(\[…\]|\[\.\.\.\]|Continue reading.*)$", "…", t).strip()
+    if len(t) <= n:
+        return t
+    cut = t[:n]
+    k = max(cut.rfind(". "), cut.rfind("? "), cut.rfind("! "))
+    return cut[: k + 1] if k > 80 else cut.rstrip() + "…"
+
+
 def main():
     cfg = load(ROOT / "scripts/sources.json", {})
     items = {i["id"]: i for i in load(DATA / "items.json", [])}
@@ -29,12 +40,17 @@ def main():
     picks = load(DATA / "picks.json", {})
 
     zh = {}
+    en = {}  # 英文版标题 / 摘要（给 EN 模式）
     zh_files = sorted((DATA / "zh").glob("*.tsv"))
     for f in zh_files:
         for line in f.read_text("utf-8").replace("｜｜", "\t").splitlines():
-            parts = line.split("\t")
-            if len(parts) >= 3 and parts[0].strip():
-                zh[parts[0].strip()] = (parts[1].strip(), parts[2].strip())
+            parts = [x.strip() for x in line.split("\t")]
+            if len(parts) >= 4 and parts[1] == "EN":  # 只补英文：id｜｜EN｜｜英文标题｜｜英文摘要
+                en[parts[0]] = (parts[2], parts[3])
+            elif len(parts) >= 3 and parts[0]:
+                zh[parts[0]] = (parts[1], parts[2])
+                if len(parts) >= 5 and parts[3]:
+                    en[parts[0]] = (parts[3], parts[4])
             elif len(parts) == 2 and parts[1].strip() == "SKIP":
                 zh[parts[0].strip()] = None  # 判断为不值得看，丢掉
 
@@ -54,6 +70,10 @@ def main():
             merged += 1
         else:
             still.append(p)
+
+    for iid, (te, ze) in en.items():
+        if iid in items:
+            items[iid]["title_en"], items[iid]["summary_en"] = te, ze
 
     focus_rules = [(f["id"], re.compile(f["pattern"], re.I)) for f in cfg["focus"]]
     now = datetime.now(timezone.utc)
@@ -91,6 +111,8 @@ def main():
                 "id": it["id"], "s": it["source"], "c": it["cat"], "f": it["focus"],
                 "u": it["link"], "d": it["date"][:16], "img": it.get("image", ""),
                 "t": it["title_zh"], "z": it["summary_zh"], "o": it["title"] if it.get("lang") != "zh" else "", "l": it.get("lang", "en"),
+                "te": it.get("title_en") or (it["title"] if it.get("lang", "en") == "en" else ""),
+                "ze": it.get("summary_en") or (en_dek(it.get("desc", "")) if it.get("lang", "en") == "en" else ""),
             })
 
     out = {
@@ -98,12 +120,12 @@ def main():
         "pickDate": latest,
         "picks": [i for i in pick_ids if any(s["id"] == i for s in show)],
         "cats": cfg["categories"],
-        "focus": [{"id": f["id"], "name": f["name"]} for f in cfg["focus"]],
+        "focus": [{"id": f["id"], "name": f["name"], "en": f.get("en", f["name"])} for f in cfg["focus"]],
         "sources": len({s["s"] for s in show}),
         # 信源目录：网页底部的信源表、分类下的「本栏来源」用
         "dir": [{"n": x["name"], "c": x["cat"], "l": x.get("lang", "en"),
                  "h": x.get("home") or "https://" + urlparse(x["url"]).netloc.removeprefix("www.")}
-                for x in cfg["sources"] if not x.get("gnews")],
+                for x in {x["name"]: x for x in reversed(cfg["sources"])}.values() if not x.get("gnews")][::-1],
         "search": [x["name"].split("·")[-1].strip() for x in cfg["sources"] if x.get("gnews")],
         "items": show,
     }
@@ -111,7 +133,7 @@ def main():
     # 给网页里引用的文件加版本号，避免手机浏览器用旧缓存
     idx = ROOT / "docs/index.html"
     if idx.exists():
-        v = now.strftime("%Y%m%d%H%M")
+        v = now.strftime("%Y%m%d%H%M%S")
         html_text = re.sub(r'(src|href)="(data\.js|app\.js|style\.css)(\?v=\d+)?"', lambda m: f'{m.group(1)}="{m.group(2)}?v={v}"', idx.read_text("utf-8"))
         idx.write_text(html_text, "utf-8")
     (ROOT / "docs/data.js").write_text("window.ZSDW = " + json.dumps(out, ensure_ascii=False, separators=(",", ":")) + ";\n", "utf-8")

@@ -93,7 +93,9 @@
   "gnews": false,
   "title_zh": "爱马仕首次进入巴黎高定官方日程",
   "summary_zh": "2027 年 1 月巴黎高定周日程公布：爱马仕将发布品牌首个高级定制系列，Maison Margiela 也重回高定官方日程。",
-  "focus_src": []
+  "focus_src": [],
+  "title_en": "Hermès joins the official Paris Haute Couture schedule for the first time",
+  "summary_en": "The January 2027 couture calendar is out: Hermès will show its first-ever haute couture collection, and Maison Margiela returns to the official schedule."
  },
  {
   "id": "d55244d773c7",
@@ -111,7 +113,9 @@
   "gnews": false,
   "title_zh": "Nike 2027 财年 Q2 营收跌 11% 至 110 亿美元",
   "summary_zh": "截至 11 月底的季度，Nike 营收、利润双降：净利润跌 31%，批发和直营都在下滑，大中华区按财报口径大跌 29%，复苏仍未见底。",
-  "focus_src": []
+  "focus_src": [],
+  "title_en": "Nike Q2 FY2027 revenue falls 11% to $11 billion",
+  "summary_en": "Revenue and profit both fell in the quarter to end-November: net income dropped 31%, wholesale and direct were both down, and Greater China slid 29%. No sign of a bottom yet."
  },
  {
   "id": "5f03139a1cd9",
@@ -143,7 +147,9 @@
   "gnews": false,
   "title_zh": "Encor 复刻 1970 年代楔形跑车，主打「拿来开」",
   "summary_zh": "英国车厂 Encor Design 在 Chelmsford 启动 Series 1 量产：保留 70 年代折纸式车身轮廓，配黑金车漆、干邑色真皮和碳纤维内饰，定位是给爱开车的收藏家。",
-  "focus_src": []
+  "focus_src": [],
+  "title_en": "Encor revives a 1970s wedge sports car, built to be driven",
+  "summary_en": "British firm Encor Design starts Series 1 production in Chelmsford: the origami-like 70s silhouette, black-and-gold paint, cognac leather and carbon trim, aimed at collectors who actually drive."
  },
  {
   "id": "10de7738f53d",
@@ -159,7 +165,9 @@
   "gnews": false,
   "title_zh": "KENZO 复刻经典「KENZO TIGER」老虎卫衣",
   "summary_zh": "品牌标志性老虎图案回归，限量发售。",
-  "focus_src": []
+  "focus_src": [],
+  "title_en": "KENZO brings back its classic \"KENZO TIGER\" sweatshirt",
+  "summary_en": "The brand's signature tiger graphic returns in a limited release."
  },
  {
   "id": "37707f9bc1f5",
@@ -179,7 +187,9 @@
   "summary_zh": "带着大气垫底回来的经典配色。",
   "focus_src": [
    "nike"
-  ]
+  ],
+  "title_en": "Nike Air Max 95 \"Green Mist\" returns after 18 years",
+  "summary_en": "A classic colourway comes back with the big visible Air unit."
  },
  {
   "id": "112ea213d09c",
@@ -195,7 +205,9 @@
   "gnews": false,
   "title_zh": "落合宏理出任洛杉矶奥运日本队时尚总监",
   "summary_zh": "FACETASM 主理人被日本奥委会任命为 2028 洛杉矶奥运「TEAM JAPAN」时尚总监。",
-  "focus_src": []
+  "focus_src": [],
+  "title_en": "Hiromichi Ochiai named fashion director for Team Japan at LA 2028",
+  "summary_en": "The FACETASM designer has been appointed by the Japanese Olympic Committee to lead fashion for Team Japan at the Los Angeles Olympics."
  },
  {
   "id": "3d2c4dc4931c",
@@ -211,7 +223,9 @@
   "gnews": false,
   "title_zh": "【古着沼】寻找只生产了一年的「幻之 Barbour」",
   "summary_zh": "FASHIONSNAP 古着连载，资深编辑带你寻找一款只做过一年的 Barbour 夹克。",
-  "focus_src": []
+  "focus_src": [],
+  "title_en": "Vintage hunting: the \"phantom Barbour\" made for just one year",
+  "summary_en": "In FASHIONSNAP's vintage series, a veteran editor goes looking for a Barbour jacket produced for only a single year."
  },
  {
   "id": "f4bb5d471f4d",
@@ -261,7 +275,9 @@
   "gnews": false,
   "title_zh": "传 Teyana Taylor × Air Jordan 16 联名将于 2027 秋季发售",
   "summary_zh": "据 KicksFinder 消息，继「Concrete Rose」AJ3 之后，Teyana Taylor 与 Jordan Brand 再合作 AJ16，目前还没有实物图。",
-  "focus_src": []
+  "focus_src": [],
+  "title_en": "Teyana Taylor × Air Jordan 16 rumoured for fall 2027",
+  "summary_en": "According to KicksFinder, Taylor follows her \"Concrete Rose\" AJ3 with an AJ16 for Jordan Brand. No images yet."
  },
  {
   "id": "4b97c1bbacdb",
@@ -277,7 +293,9 @@
   "gnews": false,
   "title_zh": "5000 万台新手机将装上「二手内存」？",
   "summary_zh": "内存涨价之下，厂商开始用回收内存颗粒，爱范儿解释为什么不必太慌。",
-  "focus_src": []
+  "focus_src": [],
+  "title_en": "Will 50 million new phones ship with \"second-hand\" memory?",
+  "summary_en": "With memory prices climbing, makers are reusing recycled memory chips. ifanr explains why it's not a reason to panic."
  },
  {
   "id": "cdce71b79122",
@@ -293,7 +311,9 @@
   "gnews": false,
   "title_zh": "BEAMS 首家 MILK TEA SERVICE 奶茶独立店在原宿开业",
   "summary_zh": "12 月 22 日开在 BEAMS 1976 年的发源地原宿。主理人曾在涩谷红茶名店 Kenyan 受训，这是 BEAMS 继横滨、高轮店中店后加码餐饮的一步。",
-  "focus_src": []
+  "focus_src": [],
+  "title_en": "BEAMS opens its first standalone MILK TEA SERVICE shop in Harajuku",
+  "summary_en": "Opening December 22 in Harajuku, where BEAMS began in 1976. The founder trained at Shibuya tea house Kenyan; it's BEAMS' latest step into food after shop-in-shops in Yokohama and Takanawa."
  },
  {
   "id": "8136af88d462",
@@ -309,7 +329,9 @@
   "gnews": false,
   "title_zh": "Timberland × 世嘉：索尼克 35 周年黄靴",
   "summary_zh": "双方第三次合作，推出索尼克主题的黄色靴子和 T 恤，12 月 23 日发售。",
-  "focus_src": []
+  "focus_src": [],
+  "title_en": "Timberland × SEGA: yellow boots for Sonic's 35th birthday",
+  "summary_en": "The third collaboration brings Sonic-themed yellow boots and T-shirts, on sale December 23."
  },
  {
   "id": "0840a815153a",
@@ -325,7 +347,9 @@
   "gnews": false,
   "title_zh": "Alma Mater 推出号称高尔夫界首款「超级鞋」Mercury 01",
   "summary_zh": "把跑鞋的碳板 + 高性能泡棉用到高尔夫鞋上，申请了 6 项专利，2027 年 1 月 PGA Show 首发。",
-  "focus_src": []
+  "focus_src": [],
+  "title_en": "Alma Mater's Mercury 01 claims to be golf's first \"super shoe\"",
+  "summary_en": "Running-shoe tech — carbon plate and high-performance foam — comes to golf, with six patents pending. Debuts at the PGA Show in January 2027."
  },
  {
   "id": "c078e3b4f88c",
@@ -341,7 +365,9 @@
   "gnews": false,
   "title_zh": "Vintage Modern 推出复古四驱越野车 Big Sky",
   "summary_zh": "亚特兰大定制车厂的新作：经典 4x4 外观、现代安全标准和手工内饰，走精致越野路线。",
-  "focus_src": []
+  "focus_src": [],
+  "title_en": "Vintage Modern unveils the Big Sky retro 4x4",
+  "summary_en": "The Atlanta custom builder's latest pairs a classic 4x4 look with modern safety standards and a hand-finished interior."
  },
  {
   "id": "2486e0548710",
@@ -359,7 +385,9 @@
   "gnews": false,
   "title_zh": "德国街头品牌 6PM 首次联名 Nike，绗缝皮革版 Air Max 90",
   "summary_zh": "用柔软皮革加绗缝细节把 Air Max 90 做成「低调奢华」版本，是 6PM 第一次登上 Nike 的全球鞋履舞台。",
-  "focus_src": []
+  "focus_src": [],
+  "title_en": "German streetwear label 6PM's first Nike collab: a quilted leather Air Max 90",
+  "summary_en": "Soft leather and quilting turn the Air Max 90 into a quiet-luxury version — 6PM's first appearance on Nike's global footwear stage."
  },
  {
   "id": "4f6a19fbedd7",
@@ -375,7 +403,9 @@
   "gnews": false,
   "title_zh": "EVISU 推出麻将主题系列，连麻将牌都有",
   "summary_zh": "「EVISU Mahjong Social Club」系列，含 T 恤和麻将套装，12 月 23 日在日本门店发售。",
-  "focus_src": []
+  "focus_src": [],
+  "title_en": "EVISU launches a mahjong collection, tiles included",
+  "summary_en": "The \"EVISU Mahjong Social Club\" range includes T-shirts and a full mahjong set, in Japanese stores from December 23."
  },
  {
   "id": "7942eac0f0e6",
@@ -407,7 +437,9 @@
   "gnews": false,
   "title_zh": "只有 70% 接近理想，但依然是又美又好住的家",
   "summary_zh": "少数派 Matrix 社区的装修分享：一位作者把自己的家从设计到入住的取舍都摊开讲。",
-  "focus_src": []
+  "focus_src": [],
+  "title_en": "Only 70% of the dream, but still a beautiful, livable home",
+  "summary_en": "A renovation story from sspai's Matrix community: one writer lays out every trade-off from design to move-in."
  },
  {
   "id": "5f57d14e42ef",
@@ -439,7 +471,9 @@
   "gnews": false,
   "title_zh": "New Balance NB10K 上海站收官，2200 名跑者参赛",
   "summary_zh": "12 月 20 日在世纪公园举行的 10 公里城市跑，是 NB 在中国深耕跑步社群的年度系列赛之一。",
-  "focus_src": []
+  "focus_src": [],
+  "title_en": "New Balance NB10K wraps up in Shanghai with 2,200 runners",
+  "summary_en": "The 10K city race in Century Park on December 20 is part of New Balance's annual series building running communities in China."
  },
  {
   "id": "11ad0f5f1010",
@@ -503,7 +537,9 @@
   "gnews": false,
   "title_zh": "乐高将在伦敦设计博物馆办大展「Building Worlds」",
   "summary_zh": "2027 年开幕，乐高首次开放丹麦 Billund 档案馆，与博物馆大规模合作讲述品牌历史。",
-  "focus_src": []
+  "focus_src": [],
+  "title_en": "LEGO to stage major \"Building Worlds\" exhibition at London's Design Museum",
+  "summary_en": "Opening in 2027, it's the first time LEGO opens its Billund archive for a large-scale museum collaboration on the brand's history."
  },
  {
   "id": "946ecaf0b63b",
@@ -519,7 +555,9 @@
   "gnews": false,
   "title_zh": "ICECREAM 2027 早春系列：卡车文化与复古广告",
   "summary_zh": "从美国卡车文化、老广告和机修工装取材，复古卡车徽标和照片印花配上品牌一贯的玩味图形。",
-  "focus_src": []
+  "focus_src": [],
+  "title_en": "ICECREAM Spring 2027: truck culture and vintage ads",
+  "summary_en": "Drawing on American trucking, old advertising and mechanic workwear: retro truck badges and photo prints with the brand's usual playful graphics."
  },
  {
   "id": "bf4776d6a5c4",
@@ -569,7 +607,9 @@
   "gnews": false,
   "title_zh": "专访「甲亢哥」Speed：每个人都有自己的玩法",
   "summary_zh": "Speed 第二次来华直播，从上海金茂大厦高空步道开场，用流利了不少的中文打招呼，聊他怎么做内容。",
-  "focus_src": []
+  "focus_src": [],
+  "title_en": "Interview: IShowSpeed says everyone has their own way to play",
+  "summary_en": "On his second China livestream tour, Speed opened from the Jin Mao Tower skywalk in noticeably better Mandarin and talked about how he makes content."
  },
  {
   "id": "bc1ed34b648f",
@@ -585,7 +625,9 @@
   "gnews": false,
   "title_zh": "从 Supreme × Hiromix 聊起：女性如何参与街头叙事",
   "summary_zh": "Supreme 又把一位女性肖像印上 T 恤，这次是日本摄影师 Hiromix。文章梳理女性在街头文化视觉里的位置。",
-  "focus_src": []
+  "focus_src": [],
+  "title_en": "From Supreme × Hiromix: how women shape street culture's story",
+  "summary_en": "Supreme puts another woman's portrait on a T-shirt, this time Japanese photographer Hiromix. A look at women's place in streetwear imagery."
  },
  {
   "id": "b2afc26be45d",
@@ -601,7 +643,9 @@
   "gnews": false,
   "title_zh": "sacai 2027 春夏：学院派剪裁 × Soul II Soul",
   "summary_zh": "主题「THE NEW CLASSICS」，把传统学院风剪裁拆解重组，并与英国音乐团体 Soul II Soul 推出联名单品。",
-  "focus_src": []
+  "focus_src": [],
+  "title_en": "sacai Spring/Summer 2027: collegiate tailoring × Soul II Soul",
+  "summary_en": "Titled \"THE NEW CLASSICS\", the collection deconstructs preppy tailoring and includes collaborative pieces with British music collective Soul II Soul."
  },
  {
   "id": "9ab66244743a",
@@ -617,7 +661,9 @@
   "gnews": false,
   "title_zh": "KEEN × 上海选品店 ZINEMA 发售 TARGHEE FLUX",
   "summary_zh": "在上海露香园办发售活动，由「仁者无敌」孙阳策展，把户外鞋放进手作和生活方式的场景里。",
-  "focus_src": []
+  "focus_src": [],
+  "title_en": "KEEN × Shanghai select shop ZINEMA release the TARGHEE FLUX",
+  "summary_en": "A launch event at Shanghai's Lu Xiang Yuan places the outdoor shoe in a craft-and-lifestyle setting."
  },
  {
   "id": "0e739a8a6c5b",
@@ -633,7 +679,9 @@
   "gnews": false,
   "title_zh": "Bianca Censori 在纽约展出 10 英尺机械人自画像",
   "summary_zh": "耗时五年、25 轴关节的巨型机械人，是她七部曲系列作品的第二章，她本人还为作品配了音。",
-  "focus_src": []
+  "focus_src": [],
+  "title_en": "Bianca Censori shows a 10-foot robotic self-portrait in New York",
+  "summary_en": "Five years in the making with 25 articulated joints, it's the second chapter of her seven-part series — voiced by the artist herself."
  },
  {
   "id": "6c6984c85077",
@@ -651,7 +699,9 @@
   "gnews": false,
   "title_zh": "NOCTA × Nike Air Max BW「Dusty Cactus」",
   "summary_zh": "Drake 的 NOCTA 把目光转到经典 Air Max BW 上，沙漠仙人掌色调，延续双方的长期合作。",
-  "focus_src": []
+  "focus_src": [],
+  "title_en": "NOCTA × Nike Air Max BW \"Dusty Cactus\"",
+  "summary_en": "Drake's NOCTA turns to the classic Air Max BW in desert cactus tones, continuing the long-running partnership."
  },
  {
   "id": "53b9c1cefb9d",
@@ -667,7 +717,9 @@
   "gnews": false,
   "title_zh": "IShowSpeed 把新干线「隼」做成了球鞋",
   "summary_zh": "他的鞋履品牌首个联名找了 JR 东日本：E5 系新干线的绿白车身和那道粉色条纹被搬到 Balun SPD-01 上。",
-  "focus_src": []
+  "focus_src": [],
+  "title_en": "IShowSpeed turns the Hayabusa bullet train into a sneaker",
+  "summary_en": "His footwear label's first collab is with JR East: the E5 Shinkansen's green-and-white livery and pink stripe on the Balun SPD-01."
  },
  {
   "id": "c4de46b14355",
@@ -683,7 +735,9 @@
   "gnews": false,
   "title_zh": "尾田荣一郎画巨幅海报：30 位《海贼王》人气角色同框",
   "summary_zh": "海报分三期《周刊少年 Jump》连载才能拼完整，路飞戴王冠站在 C 位。",
-  "focus_src": []
+  "focus_src": [],
+  "title_en": "Eiichiro Oda draws a giant One Piece poster with 30 fan favourites",
+  "summary_en": "The poster is split across three issues of Weekly Shonen Jump, with a crowned Luffy at the centre."
  },
  {
   "id": "115fa351c58b",
@@ -699,7 +753,9 @@
   "gnews": false,
   "title_zh": "全球最大影子图书馆倒下，互联网「大海贼时代」落幕",
   "summary_zh": "聊盗版资源站的兴衰，以及它们曾经扮演的复杂角色。",
-  "focus_src": []
+  "focus_src": [],
+  "title_en": "The world's largest shadow library falls",
+  "summary_en": "On the rise and fall of piracy sites, and the complicated role they once played on the internet."
  },
  {
   "id": "91396a482fbe",
@@ -719,7 +775,9 @@
   "summary_zh": "一个小粉丝的故事，CEO 亲自回应。",
   "focus_src": [
    "nike"
-  ]
+  ],
+  "title_en": "Nike CEO Elliott Hill sends a care package to a young sneakerhead",
+  "summary_en": "A small fan's story gets a personal reply from the CEO."
  },
  {
   "id": "305e0e084d57",
@@ -751,7 +809,9 @@
   "gnews": false,
   "title_zh": "vivo S70 上手：装上氙气闪光灯，想当一台「拍立得」",
   "summary_zh": "手机重新用上氙气闪光灯，追求直闪胶片感的出片风格。",
-  "focus_src": []
+  "focus_src": [],
+  "title_en": "Hands-on with the vivo S70: a xenon flash for instant-camera vibes",
+  "summary_en": "A phone brings back the xenon flash, chasing the direct-flash film look."
  },
  {
   "id": "a72e3606d41c",
@@ -815,7 +875,9 @@
   "gnews": false,
   "title_zh": "FASHIONSNAP 盘点 2026 下半年时尚商业大事",
   "summary_zh": "从世界杯、亚运会带来的运动热，到持续的物价上涨和酒税改革，回顾这半年日本时尚商业的关键新闻。",
-  "focus_src": []
+  "focus_src": [],
+  "title_en": "FASHIONSNAP's biggest fashion-business stories of late 2026",
+  "summary_en": "From the sports boom of the World Cup and Asian Games to rising prices and liquor-tax reform, a recap of Japan's key fashion business news."
  },
  {
   "id": "093fdf7e6efc",
@@ -831,7 +893,9 @@
   "gnews": false,
   "title_zh": "印度 AI 导购「Glance」进入日本市场",
   "summary_zh": "生成式 AI + 视觉识别，实时调用品牌库存，从推荐到下单一条龙。",
-  "focus_src": []
+  "focus_src": [],
+  "title_en": "India's AI shopping assistant Glance enters Japan",
+  "summary_en": "Generative AI plus visual recognition taps brand inventory in real time, from recommendation to checkout."
  },
  {
   "id": "9db04aae79d3",
@@ -851,7 +915,9 @@
   "summary_zh": "SNKRDUNK 一次盘点藤原浩主理的闪电标历年联名球鞋和服饰。",
   "focus_src": [
    "fujiwara"
-  ]
+  ],
+  "title_en": "fragment design's year: every sneaker and apparel collab",
+  "summary_en": "SNKRDUNK rounds up Hiroshi Fujiwara's lightning-bolt collaborations across sneakers and clothing."
  },
  {
   "id": "12ec57668b54",
@@ -883,7 +949,9 @@
   "gnews": false,
   "title_zh": "派早报：Anthropic 扩大 Claude 安全限制",
   "summary_zh": "另有：尊界制动踏板支架断裂启动召回、OpenAI 融资受阻、谷歌限制未登录用户看搜索结果、苹果限制国区账号换区频率。",
-  "focus_src": []
+  "focus_src": [],
+  "title_en": "Morning brief: Anthropic broadens Claude's safety restrictions",
+  "summary_en": "Also: a brake-pedal recall for Maextro, OpenAI's funding stalls, Google limits search results for signed-out users, Apple restricts region switching for China accounts."
  },
  {
   "id": "cc98b1ad51a0",
@@ -899,7 +967,9 @@
   "gnews": false,
   "title_zh": "日本 2027 年将开 20 家购物中心，近畿最多",
   "summary_zh": "日本购物中心协会报告：靠假期和入境游，现有商场销售稳健，但年底总数反而比去年少 5 家。",
-  "focus_src": []
+  "focus_src": [],
+  "title_en": "Japan to open 20 shopping malls in 2027, most in Kinki",
+  "summary_en": "The Japan Council of Shopping Centers says holidays and inbound tourism keep sales steady, yet the total count ends the year five lower."
  },
  {
   "id": "e8de4532c1e9",
@@ -1165,7 +1235,9 @@
   "summary_zh": "经典 Air Max 90 又迎来 Supreme 合作。",
   "focus_src": [
    "nike"
-  ]
+  ],
+  "title_en": "Supreme × Nike Air Max 90 returns",
+  "summary_en": "Another Supreme collaboration on the classic Air Max 90."
  },
  {
   "id": "b164781cb46c",
@@ -1249,7 +1321,9 @@
   "summary_zh": "Shox 家族的新造型，很有千禧年未来感。",
   "focus_src": [
    "nike"
-  ]
+  ],
+  "title_en": "Nike Shox Monsterfly: slim forefoot, sculptural silver heel",
+  "summary_en": "A new shape for the Shox family with a strong Y2K-futurist feel."
  },
  {
   "id": "199dab77a8b4",
@@ -1463,7 +1537,9 @@
   "summary_zh": "藤原浩的 fragment 与 Timberland 首次合作，经典 6 寸黄靴和 3-Eye Classic Lug 都打上闪电 logo。",
   "focus_src": [
    "fujiwara"
-  ]
+  ],
+  "title_en": "Timberland × fragment's first collab: lightning bolts on the 6-inch boot and 3-Eye",
+  "summary_en": "Hiroshi Fujiwara's fragment teams up with Timberland for the first time, adding the bolt logo to the classic yellow 6-inch boot and 3-Eye Classic Lug."
  },
  {
   "id": "77f0aee425cb",
@@ -1575,7 +1651,9 @@
   "gnews": false,
   "title_zh": "Costco 年末商战：一家店一天卖 1.6 亿日元",
   "summary_zh": "CEO 透露感恩节到圣诞节期间，每家仓储店日均卖约 100 万美元，季度销售额增长 12.7%。",
-  "focus_src": []
+  "focus_src": [],
+  "title_en": "Costco's holiday rush: ¥160 million a day per store",
+  "summary_en": "The CEO says each warehouse averaged about $1 million a day from Thanksgiving to Christmas, with quarterly sales up 12.7%."
  },
  {
   "id": "39237e25b47e",
@@ -1655,7 +1733,9 @@
   "gnews": false,
   "title_zh": "OpenAI 宣称攻克 BSD 猜想，千禧年难题快被 AI 包圆了",
   "summary_zh": "又一道千禧年大奖难题被 AI 宣布攻克，数学进入新纪元？",
-  "focus_src": []
+  "focus_src": [],
+  "title_en": "OpenAI claims a proof of the BSD conjecture",
+  "summary_en": "Another Millennium Prize problem reportedly falls to AI. A new era for mathematics?"
  },
  {
   "id": "56597375c75f",
@@ -1675,7 +1755,9 @@
   "summary_zh": "藤原浩策划的展览，梳理日本「kawaii」文化的谱系。",
   "focus_src": [
    "fujiwara"
-  ]
+  ],
+  "title_en": "Hiroshi Fujiwara on \"kawaii\": from Rune Naito to FRUITS ZIPPER",
+  "summary_en": "An exhibition curated by Fujiwara traces the lineage of Japan's kawaii culture."
  },
  {
   "id": "77b7af049721",
@@ -2031,7 +2113,9 @@
   "summary_zh": "涩谷宫下公园店独家的藤原浩联名饮品与周边。",
   "focus_src": [
    "fujiwara"
-  ]
+  ],
+  "title_en": "Starbucks MIYASHITA PARK serves fragment collab drinks and goods",
+  "summary_en": "Hiroshi Fujiwara collaboration drinks and merchandise, exclusive to the Shibuya Miyashita Park store."
  },
  {
   "id": "4ec4c36935a3",
@@ -2079,7 +2163,9 @@
   "gnews": false,
   "title_zh": "少数派编辑部的年度应用",
   "summary_zh": "和应用商店的官方榜单相比，编辑们自己今年真正离不开的 App 是哪些。",
-  "focus_src": []
+  "focus_src": [],
+  "title_en": "sspai editors' apps of the year",
+  "summary_en": "Not the App Store charts — the apps the editors genuinely couldn't live without this year."
  },
  {
   "id": "f430248b2c33",
@@ -2095,7 +2181,9 @@
   "gnews": false,
   "title_zh": "中国古代寺庙认神指南",
   "summary_zh": "从造像时代背景、艺术风格到图像特征，教你走进寺庙时认出眼前是哪尊佛、哪位菩萨。",
-  "focus_src": []
+  "focus_src": [],
+  "title_en": "A field guide to identifying deities in Chinese temples",
+  "summary_en": "How to tell which Buddha or bodhisattva you're looking at, from period, artistic style and iconography."
  },
  {
   "id": "7341cafc6584",
@@ -2175,7 +2263,9 @@
   "gnews": false,
   "title_zh": "新一代奔驰 S 级上市，起售价涨到 101.6 万",
   "summary_zh": "「入门即标配」，立标终于能发光了。",
-  "focus_src": []
+  "focus_src": [],
+  "title_en": "New Mercedes S-Class launches in China from ¥1.016 million",
+  "summary_en": "More standard kit across the range — and the hood star finally lights up."
  },
  {
   "id": "25a3cd1ac7c5",
@@ -2191,7 +2281,9 @@
   "gnews": false,
   "title_zh": "ChatGPT「打电话」大升级，还剧透了 OpenAI 首款硬件",
   "summary_zh": "AI 有了眼睛和耳朵，屏幕不再是人和 AI 交流的必需品。",
-  "focus_src": []
+  "focus_src": [],
+  "title_en": "ChatGPT voice gets a big upgrade and teases OpenAI's first hardware",
+  "summary_en": "With eyes and ears, AI no longer needs a screen to talk to people."
  },
  {
   "id": "aef92b84a19f",
@@ -2207,7 +2299,9 @@
   "gnews": false,
   "title_zh": "Gemini 上新：人人可用的新模型又刷新了性价比",
   "summary_zh": "智商够用、速度和价格卷到极致，这是所有模型厂商接下来都要啃的硬骨头。",
-  "focus_src": []
+  "focus_src": [],
+  "title_en": "Gemini's new model raises the bar on value for everyone",
+  "summary_en": "Smart enough, fast and cheap: the hard problem every model maker now has to crack."
  },
  {
   "id": "2599b25793af",
@@ -2533,7 +2627,9 @@
   "summary_zh": "一场回顾 70 年代原宿街头文化的活动在当地举行。",
   "focus_src": [
    "fujiwara"
-  ]
+  ],
+  "title_en": "An event celebrating 1970s Harajuku culture",
+  "summary_en": "A look back at 70s Harajuku street culture, held in the neighbourhood itself."
  },
  {
   "id": "b732670b9711",
@@ -2709,7 +2805,9 @@
   "gnews": false,
   "title_zh": "Seedance 2.6 上线：不卷特效卷「演技」",
   "summary_zh": "字节的视频模型新版本，连「忍住不哭」这种细腻表情都能演出来。",
-  "focus_src": []
+  "focus_src": [],
+  "title_en": "Seedance 2.6: less spectacle, more acting",
+  "summary_en": "ByteDance's new video model can render subtle expressions like holding back tears."
  },
  {
   "id": "d75a9d561e4d",
@@ -2885,7 +2983,9 @@
   "gnews": false,
   "title_zh": "给汽车智驾开会员，为什么让人别扭？",
   "summary_zh": "买了车还要按月付费解锁功能，「大订阅时代」来到汽车行业。",
-  "focus_src": []
+  "focus_src": [],
+  "title_en": "Why paying a subscription for driver assistance feels wrong",
+  "summary_en": "Monthly fees to unlock features on a car you already own: the subscription era reaches automobiles."
  },
  {
   "id": "1a18a5a13caf",
@@ -2901,7 +3001,9 @@
   "gnews": false,
   "title_zh": "本周看什么：最近值得一看的 9 部作品",
   "summary_zh": "韩剧《梦响年代》、电影《戴高乐之战》、英剧《我是海伦》等近期佳作推荐。",
-  "focus_src": []
+  "focus_src": [],
+  "title_en": "What to watch this week: 9 recent picks",
+  "summary_en": "Including the K-drama \"Dream Era\", the film \"De Gaulle's Battle\" and the British series \"I Am Helen\"."
  },
  {
   "id": "f8f61b44de3e",
@@ -2981,7 +3083,9 @@
   "gnews": false,
   "title_zh": "受够了隐私和手感二选一，作者自己做了个 iOS 输入法",
   "summary_zh": "Lokey 主打完全离线，尽量还原原生键盘手感，支持自定义词库和多种拼音方案。",
-  "focus_src": []
+  "focus_src": [],
+  "title_en": "Tired of choosing between privacy and feel, a writer built his own iOS keyboard",
+  "summary_en": "Lokey works fully offline, mimics the native keyboard feel and supports custom dictionaries and multiple pinyin schemes."
  },
  {
   "id": "b83600c2c144",
@@ -3033,7 +3137,9 @@
   "summary_zh": "偶像企划 KAWAII LAB. 办 5 周年展览，由藤原浩监修，做跨时代的联名。",
   "focus_src": [
    "fujiwara"
-  ]
+  ],
+  "title_en": "KAWAII LAB. 5th anniversary exhibition, supervised by Hiroshi Fujiwara",
+  "summary_en": "The idol project marks five years with an exhibition and cross-era collaborations overseen by Fujiwara."
  },
  {
   "id": "933fb6313fcc",
@@ -3049,7 +3155,9 @@
   "gnews": false,
   "title_zh": "2026 年度单词：AI 时代更需要「能动性」",
   "summary_zh": "Use agents. Have agency. 爱范儿的年度关键词。",
-  "focus_src": []
+  "focus_src": [],
+  "title_en": "Word of the year 2026: agency in the age of AI",
+  "summary_en": "\"Use agents. Have agency.\" ifanr's keyword for the year."
  },
  {
   "id": "a0113bd8ab8b",
@@ -3065,7 +3173,9 @@
   "gnews": false,
   "title_zh": "极氪 009 限量 99 台卖到 139.9 万",
   "summary_zh": "从 40 万到 80 万再到 140 万，极氪 009 实现售价「三连跳」。",
-  "focus_src": []
+  "focus_src": [],
+  "title_en": "Zeekr 009 limited to 99 units at ¥1.399 million",
+  "summary_en": "From ¥400k to ¥800k to ¥1.4 million: the Zeekr 009's price has tripled in steps."
  },
  {
   "id": "cb0f5afcf348",
@@ -3081,7 +3191,9 @@
   "gnews": false,
   "title_zh": "早报：GTA VI 创美国首发纪录，保时捷称 911 永不纯电",
   "summary_zh": "全球手机产量同比降近两成，赛力斯首款消费级机器狗 Brio 亮相。",
-  "focus_src": []
+  "focus_src": [],
+  "title_en": "Morning brief: GTA VI breaks US launch records; Porsche says the 911 will never go fully electric",
+  "summary_en": "Global phone output falls nearly 20%, and Seres unveils Brio, its first consumer robot dog."
  },
  {
   "id": "a1f3a37d323e",
@@ -3305,7 +3417,9 @@
   "gnews": false,
   "title_zh": "哈苏 XCD 1.7/65E 评测：新一代「镜皇」",
   "summary_zh": "从这支镜头看中画幅摄影的未来，以及哈苏接下来可能补齐的定焦大三元。",
-  "focus_src": []
+  "focus_src": [],
+  "title_en": "Hasselblad XCD 1.7/65E review: the new king of lenses",
+  "summary_en": "What this lens says about the future of medium format, and the primes Hasselblad may add next."
  },
  {
   "id": "fc61fc7f4525",

@@ -1,27 +1,72 @@
 (function () {
   const D = window.ZSDW;
   const PAGE = 45;
-  const WEEK = ["星期日", "星期一", "星期二", "星期三", "星期四", "星期五", "星期六"];
-  const catName = Object.fromEntries(D.cats.map(c => [c.id, c.name]));
-  const focusName = Object.fromEntries(D.focus.map(f => [f.id, f.name]));
   const byId = Object.fromEntries(D.items.map(i => [i.id, i]));
   const DIR = D.dir || [];
   const dirNames = new Set(DIR.map(x => x.n));
   const NEWS = "~news"; // 新闻搜索带来的零散媒体，合成一组
-  const LANG = { zh: "中文原文", ja: "译自日文", en: "译自英文" };
   D.items.forEach(i => { i.t0 = new Date(i.d + "Z"); });
   D.items.sort((a, b) => b.t0 - a.t0);
 
+  // —— 语言：网址 ?lang=en / ?lang=zh 优先，其次记住的选择，最后看读者设备语言 ——
+  const qLang = new URLSearchParams(location.search).get("lang");
+  if (qLang === "en" || qLang === "zh") localStorage.setItem("zsdw-lang", qLang);
+  let L = localStorage.getItem("zsdw-lang") || ((navigator.language || "").toLowerCase().startsWith("zh") ? "zh" : "en");
+
+  const pad = n => String(n).padStart(2, "0");
+  const T = {
+    zh: {
+      week: ["星期日", "星期一", "星期二", "星期三", "星期四", "星期五", "星期六"],
+      all: "全部", following: "我的关注", picks: "今日精选", picksSub: "Editor's Picks",
+      allStories: "全部内容", allSub: "All Stories", n: n => `${n} 篇`,
+      srcAll: "全部来源", srcCat: "本栏来源", srcFocus: "来源", news: "新闻搜索",
+      only: s => `只看 ${s}`, empty: "这里暂时还没有内容", more: "更多",
+      lang: { zh: "中文原文", ja: "译自日文", en: "译自英文" },
+      tag: { zh: "中", ja: "日" },
+      theme: { light: "浅色", dark: "深色", auto: "自动" },
+      searchRow: "新闻搜索", searchText: xs => `${xs.join("、")} 相关报道，来自 Google 新闻`,
+      note: "内容来自以上媒体的公开订阅源和网页，外文由 Claude 翻译摘要（标「中」「日」的为中文、日文原版）。点标题看原文。",
+      day: d => `<b>${d.getMonth() + 1}月${d.getDate()}日</b>${T.zh.week[d.getDay()]}`,
+      today: n => `${n.getFullYear()}.${pad(n.getMonth() + 1)}.${pad(n.getDate())} · ${T.zh.week[n.getDay()]}`,
+    },
+    en: {
+      week: ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+      month: ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
+      all: "All", following: "Following", picks: "Editor's Picks", picksSub: "Today",
+      allStories: "All Stories", allSub: "Latest", n: n => `${n} ${n === 1 ? "story" : "stories"}`,
+      srcAll: "All sources", srcCat: "Sources", srcFocus: "Sources", news: "News search",
+      only: s => `Only ${s}`, empty: "Nothing here yet", more: "More",
+      lang: { zh: "Translated from Chinese", ja: "Translated from Japanese", en: "" },
+      tag: { zh: "ZH", ja: "JA" },
+      theme: { light: "Light", dark: "Dark", auto: "Auto" },
+      searchRow: "News search", searchText: xs => `Coverage of ${xs.join(", ")} via Google News`,
+      note: "Gathered daily from the public feeds and pages of the outlets above. Chinese and Japanese stories are translated and summarised by Claude (marked ZH / JA). Tap a headline to read the original.",
+      day: d => `<b>${T.en.month[d.getMonth()]} ${d.getDate()}</b>${T.en.week[d.getDay()]}`,
+      today: n => `${T.en.week[n.getDay()].slice(0, 3)} ${n.getDate()} ${T.en.month[n.getMonth()].slice(0, 3)} ${n.getFullYear()}`,
+    },
+  };
+  const t = () => T[L];
+
   const $ = s => document.querySelector(s);
   const esc = s => String(s || "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  const pad = n => String(n).padStart(2, "0");
   const dayKey = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
   const hm = d => `${pad(d.getHours())}:${pad(d.getMinutes())}`;
   const md = d => `${d.getMonth() + 1}/${d.getDate()}`;
+  const catName = id => { const c = D.cats.find(c => c.id === id); return c ? (L === "en" ? c.en || c.name : c.name) : ""; };
+  const focusName = id => { const f = D.focus.find(f => f.id === id); return f ? (L === "en" ? f.en || f.name : f.name) : id; };
 
-  // 刊头
-  const now = new Date();
-  // 刊头日期 + 时间：跟随读者设备的时区，每 20 秒刷新
+  // 每篇文章在当前语言下显示的标题 / 原文标题 / 摘要
+  function txt(i) {
+    const lang = i.l || (i.o ? "en" : "zh");
+    if (L === "en") {
+      const title = i.te || i.t;
+      const orig = lang === "en" ? "" : (lang === "zh" ? i.t : i.o);
+      return { title, orig: orig && orig !== title ? orig : "", sum: i.ze || i.z, lang };
+    }
+    return { title: i.t, orig: i.o, sum: i.z, lang };
+  }
+
+  // 刊头：日期 + 时间，跟随读者设备的时区，每 20 秒刷新
   let tz = "";
   try {
     tz = new Intl.DateTimeFormat("en-US", { timeZoneName: "short" }).formatToParts(new Date())
@@ -29,10 +74,9 @@
   } catch (e) {}
   function tick() {
     const n = new Date();
-    $("#today").textContent = `${n.getFullYear()}.${pad(n.getMonth() + 1)}.${pad(n.getDate())} · ${WEEK[n.getDay()]} · ${hm(n)}${tz ? " " + tz : ""}`;
+    $("#today").textContent = `${t().today(n)} · ${hm(n)}${tz ? " " + tz : ""}`;
   }
-  tick(); setInterval(tick, 20000);
-  // 只显示更新时间：Update: yymmdd hh:mm
+  setInterval(tick, 20000);
   // 更新时间：生成时是北京时间，换算成读者所在时区，格式 yyyy/mm/dd hh:mm
   const bt = new Date(D.built.replace(" ", "T") + ":00+08:00");
   const upd = isNaN(bt) ? esc(D.built)
@@ -41,19 +85,23 @@
 
   // 导航
   const count = f => D.items.filter(f).length;
-  const tabs = [{ key: "all", label: "全部", n: D.items.length }]
-    .concat(D.cats.map(c => ({ key: c.id, label: c.name, n: count(i => i.c === c.id) })));
-  const focusTabs = D.focus.map(f => ({ key: "f:" + f.id, label: f.name, n: count(i => i.f.includes(f.id)), focus: true }))
-    .filter(t => t.n > 0);
-  $("#tabs").innerHTML =
-    tabs.map(t => `<button class="tab" data-k="${t.key}">${esc(t.label)}<sup>${t.n}</sup></button>`).join("") +
-    (focusTabs.length ? `<span class="tab-sep"></span><span class="tab-label">我的关注</span>` : "") +
-    focusTabs.map(t => `<button class="tab focus-tab" data-k="${t.key}">${esc(t.label)}<sup>${t.n}</sup></button>`).join("");
+  let tabs = [], focusTabs = [];
+  function renderTabs() {
+    tabs = [{ key: "all", label: t().all, n: D.items.length }]
+      .concat(D.cats.map(c => ({ key: c.id, label: catName(c.id), n: count(i => i.c === c.id) })).filter(x => x.n > 0));
+    focusTabs = D.focus.map(f => ({ key: "f:" + f.id, label: focusName(f.id), n: count(i => i.f.includes(f.id)), focus: true }))
+      .filter(x => x.n > 0);
+    $("#tabs").innerHTML =
+      tabs.map(x => `<button class="tab" data-k="${x.key}">${esc(x.label)}<sup>${x.n}</sup></button>`).join("") +
+      (focusTabs.length ? `<span class="tab-sep"></span><span class="tab-label">${t().following}</span>` : "") +
+      focusTabs.map(x => `<button class="tab focus-tab" data-k="${x.key}">${esc(x.label)}<sup>${x.n}</sup></button>`).join("");
+  }
 
   function meta(i, withDate) {
-    const flags = i.f.map(f => `<span class="flag">${esc(focusName[f] || f)}</span>`).join("");
-    const lang = LANG[i.l || (i.o ? "en" : "zh")] || "译自外文";
-    return `<div class="meta"><button class="src" data-src="${esc(i.s)}" title="只看 ${esc(i.s)}">${esc(i.s)}</button><span class="lang">${lang}</span><span class="dot"></span><span>${esc(catName[i.c] || "")}</span>` +
+    const flags = i.f.map(f => `<span class="flag">${esc(focusName(f))}</span>`).join("");
+    const lang = t().lang[txt(i).lang] ?? t().lang.en;
+    return `<div class="meta"><button class="src" data-src="${esc(i.s)}" title="${esc(t().only(i.s))}">${esc(i.s)}</button>` +
+      (lang ? `<span class="lang">${lang}</span>` : "") + `<span class="dot"></span><span>${esc(catName(i.c))}</span>` +
       `<span class="dot"></span><span>${withDate ? md(i.t0) + " " : ""}${hm(i.t0)}</span>${flags}</div>`;
   }
   function fig(i) {
@@ -61,11 +109,12 @@
     return `<a class="fig" href="${esc(i.u)}" target="_blank" rel="noopener"><img src="${esc(i.img)}" alt="" loading="lazy" referrerpolicy="no-referrer"></a>`;
   }
   const ph = i => `<a class="fig ph" href="${esc(i.u)}" target="_blank" rel="noopener"><span>${esc(i.s)}</span></a>`;
-  const orig = i => (i.o ? `<p class="orig">${esc(i.o)}</p>` : "");
-  const link = i => `<a href="${esc(i.u)}" target="_blank" rel="noopener">${esc(i.t)}</a>`;
+  const orig = i => { const o = txt(i).orig; return o ? `<p class="orig">${esc(o)}</p>` : ""; };
+  const link = i => `<a href="${esc(i.u)}" target="_blank" rel="noopener">${esc(txt(i).title)}</a>`;
+  const sum = i => esc(txt(i).sum);
 
   function card(i) {
-    return `<article class="card" data-id="${i.id}">${fig(i)}${meta(i)}<h3 class="title">${link(i)}</h3>${orig(i)}<p class="sum">${esc(i.z)}</p></article>`;
+    return `<article class="card" data-id="${i.id}">${fig(i)}${meta(i)}<h3 class="title">${link(i)}</h3>${orig(i)}<p class="sum">${sum(i)}</p></article>`;
   }
 
   function renderPicks() {
@@ -77,35 +126,16 @@
     const rest = picks.filter((_, k) => k !== li);
     const pd = D.pickDate ? D.pickDate.replace(/-/g, ".") : "";
     $("#picks").innerHTML =
-      `<div class="sec-head"><h2>今日精选</h2><span class="en">Editor's Picks · ${esc(pd)}</span></div>` +
+      `<div class="sec-head"><h2>${t().picks}</h2><span class="en">${t().picksSub} · ${esc(pd)}</span></div>` +
       `<article class="lead" data-id="${lead.id}">${fig(lead)}<div class="lead-body"><span class="num">01</span>${meta(lead, true)}` +
-      `<h3 class="title">${link(lead)}</h3>${orig(lead)}<p class="sum">${esc(lead.z)}</p></div></article>` +
+      `<h3 class="title">${link(lead)}</h3>${orig(lead)}<p class="sum">${sum(lead)}</p></div></article>` +
       `<div class="pick-grid">` +
       rest.map((i, k) => `<article class="pick" data-id="${i.id}">${fig(i)}<div class="body"><span class="num">${pad(k + 2)}</span>${meta(i, true)}` +
-        `<h3 class="title">${link(i)}</h3></div><p class="sum">${esc(i.z)}</p></article>`).join("") +
+        `<h3 class="title">${link(i)}</h3></div><p class="sum">${sum(i)}</p></article>`).join("") +
       `</div>`;
   }
 
   let list = [], shown = 0, key = "all", src = "";
-  const parseHash = () => {
-    const h = location.hash.slice(1), k = h.indexOf("/");
-    return k < 0 ? [decodeURIComponent(h) || "all", ""] : [decodeURIComponent(h.slice(0, k)) || "all", decodeURIComponent(h.slice(k + 1))];
-  };
-  const go = (k, s) => { location.hash = k === "all" && !s ? "" : encodeURIComponent(k) + (s ? "/" + encodeURIComponent(s) : ""); };
-  const srcLabel = s => (s === NEWS ? "新闻搜索" : s);
-
-  // 「本栏来源」：这一栏的文章来自哪几家，点一下只看这一家
-  function srcLine(base) {
-    const n = {};
-    base.forEach(i => { const k = dirNames.has(i.s) ? i.s : NEWS; n[k] = (n[k] || 0) + 1; });
-    const names = Object.keys(n).filter(k => k !== NEWS).sort((a, b) => n[b] - n[a] || a.localeCompare(b));
-    if (n[NEWS]) names.push(NEWS);
-    if (!names.length) return "";
-    const lab = key === "all" ? "全部来源" : key.startsWith("f:") ? "来源" : "本栏来源";
-    const btn = (k, text, c) => `<button class="${src === k ? "on" : ""}" data-src="${esc(k)}">${esc(text)}<sup>${c}</sup></button>`;
-    return `<div class="src-line"><span class="src-lab">${lab}</span><div class="src-list">` +
-      btn("", "全部", base.length) + names.map(k => btn(k, srcLabel(k), n[k])).join("") + `</div></div>`;
-  }
   function renderFeed(reset) {
     const box = $("#feed");
     if (reset) { box.innerHTML = ""; shown = 0; }
@@ -125,20 +155,40 @@
       const dk = dayKey(i.t0);
       if (dk !== lastDay) {
         if (open) html += "</div>";
-        html += `<div class="day-head"><b>${i.t0.getMonth() + 1}月${i.t0.getDate()}日</b>${WEEK[i.t0.getDay()]}</div><div class="grid">`;
+        html += `<div class="day-head">${t().day(i.t0)}</div><div class="grid">`;
         open = true; lastDay = dk;
       }
       html += card(i);
     }
     if (open) html += "</div>";
-    if (!list.length) html = `<div class="empty">这里暂时还没有内容</div>`;
+    if (!list.length) html = `<div class="empty">${t().empty}</div>`;
     box.insertAdjacentHTML("beforeend", html);
     shown += PAGE;
     $("#more").hidden = shown >= list.length;
   }
 
+  const parseHash = () => {
+    const h = location.hash.slice(1), k = h.indexOf("/");
+    return k < 0 ? [decodeURIComponent(h) || "all", ""] : [decodeURIComponent(h.slice(0, k)) || "all", decodeURIComponent(h.slice(k + 1))];
+  };
+  const go = (k, s) => { location.hash = k === "all" && !s ? "" : encodeURIComponent(k) + (s ? "/" + encodeURIComponent(s) : ""); };
+  const srcLabel = s => (s === NEWS ? t().news : s);
+
+  // 「本栏来源」：这一栏的文章来自哪几家，点一下只看这一家
+  function srcLine(base) {
+    const n = {};
+    base.forEach(i => { const k = dirNames.has(i.s) ? i.s : NEWS; n[k] = (n[k] || 0) + 1; });
+    const names = Object.keys(n).filter(k => k !== NEWS).sort((a, b) => n[b] - n[a] || a.localeCompare(b));
+    if (n[NEWS]) names.push(NEWS);
+    if (!names.length) return "";
+    const lab = key === "all" ? t().srcAll : key.startsWith("f:") ? t().srcFocus : t().srcCat;
+    const btn = (k, text, c) => `<button class="${src === k ? "on" : ""}" data-src="${esc(k)}">${esc(text)}<sup>${c}</sup></button>`;
+    return `<div class="src-line"><span class="src-lab">${lab}</span><div class="src-list">` +
+      btn("", t().all, base.length) + names.map(k => btn(k, srcLabel(k), n[k])).join("") + `</div></div>`;
+  }
+
   function select(k, s) {
-    key = tabs.concat(focusTabs).some(t => t.key === k) ? k : "all";
+    key = tabs.concat(focusTabs).some(x => x.key === k) ? k : "all";
     document.querySelectorAll(".tab").forEach(b => b.classList.toggle("on", b.dataset.k === key));
     if (key === "all") list = D.items;
     else if (key.startsWith("f:")) list = D.items.filter(i => i.f.includes(key.slice(2)));
@@ -150,8 +200,8 @@
     $("#picks").style.display = showPicks ? "" : "none";
     if (showPicks) renderPicks();
     renderFeed(true);
-    const head = key === "all" ? "全部内容" : (tabs.concat(focusTabs).find(t => t.key === key) || {}).label;
-    const sub = src || key !== "all" ? `${list.length} 篇` : "All Stories";
+    const head = key === "all" ? t().allStories : (tabs.concat(focusTabs).find(x => x.key === key) || {}).label;
+    const sub = src || key !== "all" ? t().n(list.length) : t().allSub;
     $("#feed").insertAdjacentHTML("afterbegin",
       `<div class="sec-head"><h2>${esc(head)}${src ? `<span class="h-src"> · ${esc(srcLabel(src))}</span>` : ""}</h2><span class="en">${sub}</span></div>` + srcLine(base));
     // 只横向滚动导航本身，把选中的标签带进可见区
@@ -184,7 +234,7 @@
     const s = dirNames.has(b.dataset.src) ? b.dataset.src : NEWS;
     const k = key.startsWith("f:") ? "all" : key;
     const next = s === src && k === key ? "" : s;
-    if (k === "all" && !next) { history.replaceState(null, "", location.pathname); select("all", ""); }
+    if (k === "all" && !next) { history.replaceState(null, "", location.pathname + location.search); select("all", ""); }
     else go(k, next);
     toTop();
   });
@@ -210,15 +260,48 @@
   $("#more").addEventListener("click", () => renderFeed(false));
 
   // 底部信源表：按分类列出，点名字去对方网站
-  if (DIR.length) {
-    $("#foot-sources").innerHTML = D.cats.map(c => {
-      const xs = DIR.filter(x => x.c === c.id);
-      return xs.length ? `<div class="dir-row"><b>${esc(c.name)}</b><span>` +
-        xs.map(x => `<a href="${esc(x.h)}" target="_blank" rel="noopener">${esc(x.n)}</a>${x.l !== "en" ? `<i>${x.l === "zh" ? "中" : "日"}</i>` : ""}`).join("<em>·</em>") +
-        `</span></div>` : "";
-    }).join("") + (D.search && D.search.length ? `<div class="dir-row"><b>新闻搜索</b><span>${D.search.map(esc).join("、")} 相关报道，来自 Google 新闻</span></div>` : "");
-  } else {
-    $("#foot-sources").textContent = "信源：" + [...new Set(D.items.map(i => i.s))].join(" · ");
+  function renderFoot() {
+    if (DIR.length) {
+      $("#foot-sources").innerHTML = D.cats.map(c => {
+        const xs = DIR.filter(x => x.c === c.id);
+        return xs.length ? `<div class="dir-row"><b>${esc(catName(c.id))}</b><span>` +
+          xs.map(x => `<a href="${esc(x.h)}" target="_blank" rel="noopener">${esc(x.n)}</a>${t().tag[x.l] ? `<i>${t().tag[x.l]}</i>` : ""}`).join("<em>·</em>") +
+          `</span></div>` : "";
+      }).join("") + (D.search && D.search.length ? `<div class="dir-row"><b>${t().searchRow}</b><span>${esc(t().searchText(D.search.map(s => {
+        const f = D.focus.find(f => f.name === s || f.en === s); return f ? focusName(f.id) : s;
+      })))}</span></div>` : "");
+    } else {
+      $("#foot-sources").textContent = [...new Set(D.items.map(i => i.s))].join(" · ");
+    }
+    $(".foot-note").textContent = t().note;
   }
-  select(...parseHash());
+
+  // 切换语言：整页重画，停在原来的栏目
+  function render() {
+    document.documentElement.lang = L === "en" ? "en" : "zh-CN";
+    document.body.classList.toggle("lang-en", L === "en");
+    // 英文模式：刊头大字换成 The Omnivore，中文名退到小字
+    $(".mast-title h1").textContent = L === "en" ? "The Omnivore" : "杂食动物";
+    $(".mast-en").textContent = L === "en" ? "杂食动物" : "The Omnivore";
+    tick();
+    $("#more").textContent = t().more;
+    document.querySelectorAll(".seg-theme button").forEach(b => {
+      const sp = b.querySelector("span"); if (sp) sp.textContent = t().theme[b.dataset.m]; b.title = t().theme[b.dataset.m];
+    });
+    renderTabs();
+    renderFoot();
+    select(...parseHash());
+    window.dispatchEvent(new Event("zsdw-relayout"));
+  }
+  window.ZSDW_LANG = {
+    get: () => L,
+    set: l => {
+      if (l === L) return;
+      L = l; localStorage.setItem("zsdw-lang", l);
+      // 网址里的 ?lang= 跟着改，复制出去的链接就是当前语言
+      const u = new URL(location.href); u.searchParams.set("lang", l); history.replaceState(null, "", u);
+      render();
+    },
+  };
+  render();
 })();

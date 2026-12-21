@@ -45,7 +45,8 @@ d.rectangle([pad, 96 * k, W * k - pad, 96 * k + 6 * k], fill="#111111")  # 粗�
 d.text((pad, 150 * k), "杂食动物", font=font(PF, 150 * k, "SC Semibold"), fill="#111111", anchor="lt")
 d.text((pad + 6 * k, 350 * k), "THE  OMNIVORE", font=font(FU, 34 * k, "Medium"), fill="#111111", anchor="lt")
 d.rectangle([pad, 470 * k, W * k - pad, 470 * k + 1 * k], fill="#111111")  # 细线
-d.text((pad, 500 * k), "时尚潮流 · 生活方式 · 科技 AI · 汽车 · 运动户外", font=font(PF, 26 * k, "SC Regular"), fill="#474747", anchor="lt")
-d.text((W * k - pad, 500 * k), "每日更新", font=font(PF, 26 * k, "SC Regular"), fill="#8f8f8f", anchor="rt")
+d.text((pad, 500 * k), "时尚 · 生活 · AI · 科技 · 社交媒体 · 汽车 · 户外", font=font(PF, 26 * k, "SC Regular"), fill="#474747", anchor="lt")
+d.text((pad, 545 * k), "FASHION · LIVING · AI · TECH · SOCIAL · MOTORING · OUTDOORS", font=font(FU, 19 * k, "Medium"), fill="#8f8f8f", anchor="lt")
+d.text((W * k - pad, 500 * k), "每日更新 · Daily", font=font(PF, 26 * k, "SC Regular"), fill="#8f8f8f", anchor="rt")
 im.resize((W, H), Image.LANCZOS).save(OUT / "og.png", optimize=True)
 print("done")
