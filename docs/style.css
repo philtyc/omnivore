@@ -216,7 +216,7 @@ html[data-theme="dark"] .more:hover { color: #131313; }
 .mast-top-r { display: inline-flex; gap: 8px; align-items: center; }
 .seg-lang button { font-family: var(--futura); font-size: 10.5px; letter-spacing: .06em; min-width: 30px; justify-content: center; }
 .seg-lang button[data-l="zh"] { font-family: var(--hei); font-size: 11.5px; }
-body.lang-en .mast-title h1 { font-family: var(--hei); font-weight: 700; letter-spacing: -.02em; }
+body.lang-en .mast-title h1 { font-family: var(--futura); font-weight: 700; letter-spacing: -.01em; }
 body.lang-en .mast-en { font-family: var(--hei); letter-spacing: .3em; }
 
 /* —— 响应式 —— */
