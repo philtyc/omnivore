@@ -21,6 +21,8 @@
       allStories: "全部内容", allSub: "All Stories", n: n => `${n} 篇`,
       srcAll: "全部来源", srcCat: "本栏来源", srcFocus: "来源", news: "新闻搜索",
       only: s => `只看 ${s}`, empty: "这里暂时还没有内容", more: "更多",
+      newTag: "新", newSince: n => `自上次来访新增 ${n} 篇`, newHead: "自上次来访新增",
+      stale: d => `已超过 ${d} 天没有更新`,
       lang: { zh: "中文原文", ja: "译自日文", en: "译自英文" },
       tag: { zh: "中", ja: "日" },
       theme: { light: "浅色", dark: "深色", auto: "自动" },
@@ -36,6 +38,8 @@
       allStories: "All Stories", allSub: "Latest", n: n => `${n} ${n === 1 ? "story" : "stories"}`,
       srcAll: "All sources", srcCat: "Sources", srcFocus: "Sources", news: "News search",
       only: s => `Only ${s}`, empty: "Nothing here yet", more: "More",
+      newTag: "New", newSince: n => `${n} new since your last visit`, newHead: "What's New",
+      stale: d => `Not updated for over ${d} day${d > 1 ? "s" : ""}`,
       lang: { zh: "Translated from Chinese", ja: "Translated from Japanese", en: "" },
       tag: { zh: "ZH", ja: "JA" },
       theme: { light: "Light", dark: "Dark", auto: "Auto" },
@@ -66,6 +70,41 @@
     return { title: i.t, orig: i.o, sum: i.z, lang };
   }
 
+  // 「新」标记：上次来访之后才收录的文章
+  const nowMs = Date.now(), GAP = 30 * 60e3;
+  let lastVisit = +localStorage.getItem("zsdw-last") || 0, prevVisit = +localStorage.getItem("zsdw-prev") || 0;
+  if (!lastVisit) prevVisit = 0;               // 第一次来：不标
+  else if (nowMs - lastVisit > GAP) prevVisit = lastVisit;
+  localStorage.setItem("zsdw-prev", String(prevVisit));
+  localStorage.setItem("zsdw-last", String(nowMs));
+  const isNew = i => !!(prevVisit && i.a && new Date(i.a + "Z").getTime() > prevVisit);
+  const newCount = D.items.filter(isNew).length;
+
+  // 动效：系统设置了「减弱动态效果」就全部关掉
+  const MOTION = !(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) && "IntersectionObserver" in window;
+  const io = MOTION ? new IntersectionObserver(es => {
+    let k = 0;
+    es.forEach(e => {
+      if (!e.isIntersecting) return;
+      const el = e.target;
+      el.style.transitionDelay = Math.min(k++ * 70, 280) + "ms";  // 同一屏的依次出现
+      el.classList.add("in");
+      io.unobserve(el);
+      setTimeout(() => { el.style.transitionDelay = ""; }, 1200);
+    });
+  }, { rootMargin: "0px 0px -8% 0px" }) : null;
+  function reveal(root) {
+    root.querySelectorAll(".card:not(.rv), .lead:not(.rv), .pick:not(.rv)").forEach(el => {
+      if (!io) return;
+      el.classList.add("rv");
+      io.observe(el);
+    });
+    // 已经从缓存里加载好的图，直接显示
+    root.querySelectorAll(".fig img").forEach(img => { if (img.complete && img.naturalWidth) img.classList.add("loaded"); });
+  }
+  // 图片下载好后淡入
+  document.addEventListener("load", e => { if (e.target.tagName === "IMG") e.target.classList.add("loaded"); }, true);
+
   // 刊头：日期 + 时间，跟随读者设备的时区，每 20 秒刷新
   let tz = "";
   try {
@@ -81,7 +120,13 @@
   const bt = new Date(D.built.replace(" ", "T") + ":00+08:00");
   const upd = isNaN(bt) ? esc(D.built)
     : `${bt.getFullYear()}/${pad(bt.getMonth() + 1)}/${pad(bt.getDate())} ${hm(bt)}`;
-  $("#stats").innerHTML = `<span>Update: <b>${upd}</b></span>`;
+  function renderStats() {
+    let h = `<span>Update: <b>${upd}</b></span>`;
+    const hours = isNaN(bt) ? 0 : (Date.now() - bt.getTime()) / 36e5;
+    if (hours > 36) h += `<span class="stale">${t().stale(Math.floor(hours / 24))}</span>`;
+    if (newCount) h += `<a class="new-link" href="#new">${t().newSince(newCount)}</a>`;
+    $("#stats").innerHTML = h;
+  }
 
   // 导航
   const count = f => D.items.filter(f).length;
@@ -94,13 +139,25 @@
     $("#tabs").innerHTML =
       tabs.map(x => `<button class="tab" data-k="${x.key}">${esc(x.label)}<sup>${x.n}</sup></button>`).join("") +
       (focusTabs.length ? `<span class="tab-sep"></span><span class="tab-label">${t().following}</span>` : "") +
-      focusTabs.map(x => `<button class="tab focus-tab" data-k="${x.key}">${esc(x.label)}<sup>${x.n}</sup></button>`).join("");
+      focusTabs.map(x => `<button class="tab focus-tab" data-k="${x.key}">${esc(x.label)}<sup>${x.n}</sup></button>`).join("") +
+      `<span class="tab-ink" aria-hidden="true"></span>`;
+    $("#tabs").classList.add("has-ink", "ink-still");
+  }
+  function moveInk() {
+    const bar = $("#tabs"), ink = bar.querySelector(".tab-ink"), on = bar.querySelector(".tab.on");
+    if (!ink) return;
+    if (!on) { ink.style.opacity = 0; return; }
+    ink.style.opacity = 1;
+    ink.style.width = on.offsetWidth + "px";
+    ink.style.transform = `translateX(${on.offsetLeft}px)`;
+    ink.classList.toggle("focus", on.classList.contains("focus-tab"));
+    if (bar.classList.contains("ink-still")) requestAnimationFrame(() => requestAnimationFrame(() => bar.classList.remove("ink-still")));
   }
 
   function meta(i, withDate) {
     const flags = i.f.map(f => `<span class="flag">${esc(focusName(f))}</span>`).join("");
     const lang = t().lang[txt(i).lang] ?? t().lang.en;
-    return `<div class="meta"><button class="src" data-src="${esc(i.s)}" title="${esc(t().only(i.s))}">${esc(i.s)}</button>` +
+    return `<div class="meta">${isNew(i) ? `<span class="new">${t().newTag}</span>` : ""}<button class="src" data-src="${esc(i.s)}" title="${esc(t().only(i.s))}">${esc(i.s)}</button>` +
       (lang ? `<span class="lang">${lang}</span>` : "") + `<span class="dot"></span><span>${esc(catName(i.c))}</span>` +
       `<span class="dot"></span><span>${withDate ? md(i.t0) + " " : ""}${hm(i.t0)}</span>${flags}</div>`;
   }
@@ -133,6 +190,7 @@
       rest.map((i, k) => `<article class="pick" data-id="${i.id}">${fig(i)}<div class="body"><span class="num">${pad(k + 2)}</span>${meta(i, true)}` +
         `<h3 class="title">${link(i)}</h3></div><p class="sum">${sum(i)}</p></article>`).join("") +
       `</div>`;
+    reveal($("#picks"));
   }
 
   let list = [], shown = 0, key = "all", src = "";
@@ -165,6 +223,7 @@
     box.insertAdjacentHTML("beforeend", html);
     shown += PAGE;
     $("#more").hidden = shown >= list.length;
+    reveal(box);
   }
 
   const parseHash = () => {
@@ -188,9 +247,10 @@
   }
 
   function select(k, s) {
-    key = tabs.concat(focusTabs).some(x => x.key === k) ? k : "all";
+    key = k === "new" && newCount ? "new" : tabs.concat(focusTabs).some(x => x.key === k) ? k : "all";
     document.querySelectorAll(".tab").forEach(b => b.classList.toggle("on", b.dataset.k === key));
     if (key === "all") list = D.items;
+    else if (key === "new") list = D.items.filter(isNew);
     else if (key.startsWith("f:")) list = D.items.filter(i => i.f.includes(key.slice(2)));
     else list = D.items.filter(i => i.c === key);
     const base = list;
@@ -200,7 +260,7 @@
     $("#picks").style.display = showPicks ? "" : "none";
     if (showPicks) renderPicks();
     renderFeed(true);
-    const head = key === "all" ? t().allStories : (tabs.concat(focusTabs).find(x => x.key === key) || {}).label;
+    const head = key === "all" ? t().allStories : key === "new" ? t().newHead : (tabs.concat(focusTabs).find(x => x.key === key) || {}).label;
     const sub = src || key !== "all" ? t().n(list.length) : t().allSub;
     $("#feed").insertAdjacentHTML("afterbegin",
       `<div class="sec-head"><h2>${esc(head)}${src ? `<span class="h-src"> · ${esc(srcLabel(src))}</span>` : ""}</h2><span class="en">${sub}</span></div>` + srcLine(base));
@@ -224,6 +284,7 @@
       else if (l < bar.scrollLeft || r > bar.scrollLeft + bar.clientWidth) bar.scrollLeft = l - (bar.clientWidth - active.offsetWidth) / 2;
     }
     edges();
+    moveInk();
   }
 
   $("#tabs").addEventListener("click", e => {
@@ -270,6 +331,7 @@
   $("#tabs").addEventListener("scroll", edges, { passive: true });
   window.addEventListener("resize", () => {
     edges();
+    $("#tabs").classList.add("ink-still"); moveInk();
     const sl = $("#feed .src-list");
     if (sl) sl.dispatchEvent(new Event("scroll"));
   });
@@ -305,6 +367,7 @@
       const sp = b.querySelector("span"); if (sp) sp.textContent = t().theme[b.dataset.m]; b.title = t().theme[b.dataset.m];
     });
     renderTabs();
+    renderStats();
     renderFoot();
     select(...parseHash());
     window.dispatchEvent(new Event("zsdw-relayout"));
@@ -320,4 +383,5 @@
     },
   };
   render();
+  document.fonts && document.fonts.ready.then(() => { $("#tabs").classList.add("ink-still"); moveInk(); });
 })();

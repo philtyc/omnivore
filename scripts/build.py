@@ -79,6 +79,7 @@ def main():
                 continue
             p["title_zh"], p["summary_zh"] = t
             p["focus_src"] = p.get("focus", [])
+            p["added"] = datetime.now(timezone.utc).isoformat()  # 收录进网站的时间（给「新」标记用）
             items[p["id"]] = p
             merged += 1
         else:
@@ -125,7 +126,7 @@ def main():
         if age <= timedelta(days=SHOW_DAYS) or (it["focus"] and age <= timedelta(days=FOCUS_DAYS)) or it["id"] in pick_ids:
             show.append({
                 "id": it["id"], "s": it["source"], "c": it["cat"], "f": it["focus"],
-                "u": it["link"], "d": it["date"][:16], "img": big_img(it.get("image", "")),
+                "u": it["link"], "d": it["date"][:16], "img": big_img(it.get("image", "")), "a": it.get("added", "")[:16],
                 "t": it["title_zh"], "z": it["summary_zh"], "o": it["title"] if it.get("lang") != "zh" else "", "l": it.get("lang", "en"),
                 "te": it.get("title_en") or (it["title"] if it.get("lang", "en") == "en" else ""),
                 "ze": it.get("summary_en") or (en_dek(it.get("desc", "")) if it.get("lang", "en") == "en" else ""),
