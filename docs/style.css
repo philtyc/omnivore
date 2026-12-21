@@ -56,27 +56,35 @@ img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .mast-stats b { color: var(--ink); font-weight: 600; }
 
 /* —— 分类导航 —— */
-.tabs {
+/* 导航栏：吸顶背景铺满整行，但标签只在内容区（和上方横线同宽）里滚动 */
+.tabs-bar {
   position: sticky; top: 0; z-index: 10; background: var(--paper-a);
   backdrop-filter: saturate(1.2) blur(8px); -webkit-backdrop-filter: saturate(1.2) blur(8px);
   border-bottom: 1px solid var(--rule);
-  display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none;
-  padding: 0 var(--pad); max-width: 1320px; margin: 0 auto;
+}
+.tabs-wrap { max-width: 1320px; margin: 0 auto; padding: 0 var(--pad); }
+.tabs {
+  display: flex; gap: 26px; overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain;
+  scroll-behavior: smooth;
 }
 .tabs::-webkit-scrollbar { display: none; }
+/* 还能往右滑时，右边缘淡出提示；滑到底就不淡出 */
+.tabs.more-r { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 36px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 36px), transparent); }
+.tabs.more-l.more-r { -webkit-mask-image: linear-gradient(to right, transparent, #000 36px, #000 calc(100% - 36px), transparent); mask-image: linear-gradient(to right, transparent, #000 36px, #000 calc(100% - 36px), transparent); }
+.tabs.more-l:not(.more-r) { -webkit-mask-image: linear-gradient(to right, transparent, #000 36px); mask-image: linear-gradient(to right, transparent, #000 36px); }
 .tab {
   flex: none; background: none; border: 0; cursor: pointer; color: var(--ink-2);
-  font: 500 14px/1 var(--hei); padding: 16px 12px 14px; border-bottom: 2px solid transparent;
+  font: 500 14px/1 var(--hei); padding: 16px 0 14px; border-bottom: 2px solid transparent;
   white-space: nowrap;
 }
 .tab sup { font-family: var(--futura); font-size: 10px; color: var(--ink-3); margin-left: 3px; letter-spacing: .04em; }
 .tab:hover { color: var(--ink); }
 .tab.on { color: var(--ink); border-bottom-color: var(--ink); }
 .tab.focus-tab.on { border-bottom-color: var(--accent); }
-.tab-sep { flex: none; width: 1px; margin: 12px 6px; background: var(--rule); }
+.tab-sep { flex: none; width: 1px; margin: 12px 0; background: var(--rule); }
 .tab-label {
   flex: none; align-self: center; font-family: var(--futura); font-size: 10px; letter-spacing: .18em;
-  text-transform: uppercase; color: var(--ink-3); padding: 0 4px 0 2px;
+  text-transform: uppercase; color: var(--ink-3); padding: 0; margin-right: -12px;
 }
 
 main { max-width: 1320px; margin: 0 auto; padding: 0 var(--pad); }
@@ -210,7 +218,8 @@ html[data-theme="dark"] .more:hover { color: #131313; }
   .pick .sum { display: none; }
   .grid { grid-template-columns: 1fr; }
   .card .title { font-size: 19px; }
-  .tab { padding: 15px 10px 13px; font-size: 14px; }
+  .tab { padding: 15px 0 13px; font-size: 14px; }
+  .tabs { gap: 20px; }
 }
 
 /* 深浅色切换时的过渡（只在切换那一刻开启，平时不影响性能） */

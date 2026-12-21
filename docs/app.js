@@ -125,8 +125,14 @@
     const head = key === "all" ? null : (tabs.concat(focusTabs).find(t => t.key === key) || {}).label;
     if (head) $("#feed").insertAdjacentHTML("afterbegin", `<div class="sec-head"><h2>${esc(head)}</h2><span class="en">${list.length} 篇</span></div>`);
     else $("#feed").insertAdjacentHTML("afterbegin", `<div class="sec-head"><h2>全部内容</h2><span class="en">All Stories</span></div>`);
-    const active = document.querySelector(".tab.on");
-    active && active.scrollIntoView({ block: "nearest", inline: "center" });
+    // 只横向滚动导航本身，把选中的标签带进可见区
+    const bar = $("#tabs"), active = bar.querySelector(".tab.on");
+    if (active) {
+      const l = active.offsetLeft - bar.offsetLeft, r = l + active.offsetWidth;
+      if (key === "all") bar.scrollLeft = 0;
+      else if (l < bar.scrollLeft || r > bar.scrollLeft + bar.clientWidth) bar.scrollLeft = l - (bar.clientWidth - active.offsetWidth) / 2;
+    }
+    edges();
   }
 
   $("#tabs").addEventListener("click", e => {
@@ -134,7 +140,7 @@
     if (!b) return;
     location.hash = b.dataset.k === "all" ? "" : b.dataset.k;
     if (b.dataset.k === "all") select("all");
-    const top = $("#tabs").offsetTop;
+    const top = document.querySelector(".tabs-bar").offsetTop;
     if (window.scrollY > top) window.scrollTo({ top, behavior: "smooth" });
   });
   window.addEventListener("hashchange", () => select(decodeURIComponent(location.hash.slice(1)) || "all"));
@@ -148,6 +154,14 @@
     a.classList.add("ph");
     a.innerHTML = `<span>${esc(id && byId[id] ? byId[id].s : "")}</span>`;
   }, true);
+  // 导航还能左右滑时，在边缘加淡出提示
+  function edges() {
+    const bar = $("#tabs");
+    bar.classList.toggle("more-l", bar.scrollLeft > 2);
+    bar.classList.toggle("more-r", bar.scrollLeft + bar.clientWidth < bar.scrollWidth - 2);
+  }
+  $("#tabs").addEventListener("scroll", edges, { passive: true });
+  window.addEventListener("resize", edges);
   $("#more").addEventListener("click", () => renderFeed(false));
 
   $("#foot-sources").textContent = "信源：" + [...new Set(D.items.map(i => i.s))].join(" · ");
