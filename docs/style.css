@@ -23,6 +23,7 @@ body {
   margin: 0; background: var(--paper); color: var(--ink);
   font-family: var(--hei); font-size: 15px; line-height: 1.65;
   -webkit-font-smoothing: antialiased;
+  transition: background-color .35s ease, color .35s ease;
 }
 a { color: inherit; text-decoration: none; }
 img { display: block; width: 100%; height: 100%; object-fit: cover; }
@@ -160,14 +161,25 @@ a.fig:hover img { transform: scale(1.025); }
 html[data-theme="dark"] { --paper: #131313; --paper-a: rgba(19,19,19,.94); --ink: #f1efea; --ink-2: #b8b5ae; --ink-3: #7f7c76; --rule: #2d2c2a; --fig: #222220; --hl: #4d4216; --hl-ink: #f1df98; --seg-bg: rgba(118,118,128,.24); --seg-on: #5a5a5e; color-scheme: dark; }
 html[data-theme="dark"] .more:hover { color: #131313; }
 /* 外观切换：苹果式分段控件 */
-.seg { display: inline-flex; padding: 2px; border-radius: 8px; background: var(--seg-bg); }
-.seg button {
-  display: inline-flex; align-items: center; gap: 4px; border: 0; background: none; cursor: pointer;
-  font: 500 11px/1 var(--hei); letter-spacing: 0; text-transform: none; color: var(--ink-2);
-  padding: 4px 9px; border-radius: 6px; transition: background .2s, color .2s, box-shadow .2s;
+.seg { position: relative; display: inline-flex; padding: 2px; border-radius: 8px; background: var(--seg-bg); }
+.seg-thumb {
+  position: absolute; top: 2px; bottom: 2px; left: 0; width: 0; border-radius: 6px; z-index: 0;
+  background: var(--seg-on); box-shadow: 0 1px 2px rgba(0,0,0,.14), 0 0 0 .5px rgba(0,0,0,.05);
+  /* 带一点回弹的惯性滑动 */
+  transition: transform .42s cubic-bezier(.3, 1.4, .5, 1), width .42s cubic-bezier(.3, 1.4, .5, 1), background-color .35s ease;
+  will-change: transform;
 }
-.seg button:hover { color: var(--ink); }
-.seg button[aria-checked="true"] { background: var(--seg-on); color: var(--ink); box-shadow: 0 1px 2px rgba(0,0,0,.14), 0 0 0 .5px rgba(0,0,0,.05); }
+.seg.no-anim .seg-thumb { transition: none; }
+.seg.pressing .seg-thumb { transform: var(--x) scale(.94); transition-duration: .18s; }
+.seg button {
+  position: relative; z-index: 1;
+  display: inline-flex; align-items: center; gap: 4px; border: 0; background: none; cursor: pointer;
+  font: 500 11px/1 var(--hei); letter-spacing: 0; text-transform: none; color: var(--ink-3);
+  padding: 4px 9px; border-radius: 6px; transition: color .25s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.seg button:hover { color: var(--ink-2); }
+.seg button[aria-checked="true"] { color: var(--ink); }
 .seg svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; }
 .seg svg path:not([d^="M8 1.2"]) { fill: currentColor; stroke: none; }
 .seg svg .fill { fill: currentColor; }
@@ -196,3 +208,8 @@ html[data-theme="dark"] .more:hover { color: #131313; }
   .card .title { font-size: 19px; }
   .tab { padding: 15px 10px 13px; font-size: 14px; }
 }
+
+/* 深浅色切换时的过渡（只在切换那一刻开启，平时不影响性能） */
+html.theme-anim *, html.theme-anim *::before { transition: background-color .35s ease, color .35s ease, border-color .35s ease, box-shadow .35s ease !important; }
+html.theme-anim .seg-thumb { transition: transform .42s cubic-bezier(.3, 1.4, .5, 1), width .42s cubic-bezier(.3, 1.4, .5, 1), background-color .35s ease !important; }
+@media (prefers-reduced-motion: reduce) { .seg-thumb, html.theme-anim * { transition: none !important; } }
