@@ -102,6 +102,12 @@ def main():
         "items": show,
     }
     (ROOT / "docs").mkdir(exist_ok=True)
+    # 给网页里引用的文件加版本号，避免手机浏览器用旧缓存
+    idx = ROOT / "docs/index.html"
+    if idx.exists():
+        v = now.strftime("%Y%m%d%H%M")
+        html_text = re.sub(r'(src|href)="(data\.js|app\.js|style\.css)(\?v=\d+)?"', lambda m: f'{m.group(1)}="{m.group(2)}?v={v}"', idx.read_text("utf-8"))
+        idx.write_text(html_text, "utf-8")
     (ROOT / "docs/data.js").write_text("window.ZSDW = " + json.dumps(out, ensure_ascii=False, separators=(",", ":")) + ";\n", "utf-8")
     print(f"合并翻译 {merged} 篇，丢弃 {skipped} 篇，仍待翻译 {len(still)} 篇；网页显示 {len(show)} 篇，精选 {len(out['picks'])} 篇（{latest}）")
 

@@ -117,10 +117,11 @@ a.fig:hover img { transform: scale(1.025); }
 .lead-body { display: flex; flex-direction: column; justify-content: center; }
 .num { font-family: var(--futura); font-weight: 600; font-size: 13px; letter-spacing: .1em; color: var(--ink); display: inline-block; align-self: flex-start; margin-bottom: 12px; padding: 0 3px 0 2px; background: linear-gradient(transparent 52%, var(--hl) 52%, var(--hl) 92%, transparent 92%); }
 
-.pick-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; }
-.pick { padding: 26px 22px 28px 0; border-bottom: 1px solid var(--rule); }
-.pick + .pick { padding-left: 22px; border-left: 1px solid var(--rule); }
-.pick:nth-child(4n+1) { padding-left: 0; border-left: 0; }
+/* 每列等宽：用固定列间距，竖线画在间距正中，所以每张图大小完全一致 */
+.pick-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: 44px; }
+.pick { position: relative; padding: 26px 0 28px; border-bottom: 1px solid var(--rule); min-width: 0; }
+.pick::before { content: ""; position: absolute; top: 0; bottom: 0; left: -22px; border-left: 1px solid var(--rule); }
+.pick:nth-child(4n+1)::before { display: none; }
 .pick .fig { aspect-ratio: 4 / 3; }
 .pick .title { font-size: 18px; line-height: 1.45; }
 .pick .num { margin-bottom: 10px; }
@@ -131,12 +132,13 @@ a.fig:hover img { transform: scale(1.025); }
   font-family: var(--futura); text-transform: uppercase; letter-spacing: .18em; font-size: 11px; color: var(--ink-3);
 }
 .day-head b { font-family: var(--song); font-size: 20px; letter-spacing: .02em; color: var(--ink); font-weight: 600; text-transform: none; }
-.grid { display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 36px; }
+.grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 36px; }
 .card { padding: 24px 0 26px; border-bottom: 1px solid var(--rule); }
 .card .title { font-size: 19px; line-height: 1.45; }
-.card.noimg .title { font-size: 21px; }
-.card.noimg { padding-top: 28px; }
-.card.noimg::before { content: ""; display: block; width: 28px; height: 3px; background: var(--ink); margin-bottom: 16px; }
+.card { min-width: 0; }
+/* 没有图的文章：放一个同尺寸的占位块，写上来源名，保证每行对齐 */
+.fig.ph { display: flex; align-items: center; justify-content: center; text-align: center; }
+.fig.ph span { font-family: var(--futura); font-weight: 500; font-size: 13px; letter-spacing: .22em; text-transform: uppercase; color: var(--ink-3); padding: 0 14px; line-height: 1.6; }
 
 .empty { padding: 60px 0; text-align: center; color: var(--ink-3); font-family: var(--song); font-size: 18px; }
 .more-wrap { text-align: center; padding: 40px 0 10px; }
@@ -186,10 +188,10 @@ html[data-theme="dark"] .more:hover { color: #131313; }
 
 /* —— 响应式 —— */
 @media (max-width: 1080px) {
-  .pick-grid { grid-template-columns: repeat(2, 1fr); }
-  .pick:nth-child(4n+1) { padding-left: 22px; border-left: 1px solid var(--rule); }
-  .pick:nth-child(2n+1) { padding-left: 0; border-left: 0; }
-  .grid { grid-template-columns: repeat(2, 1fr); column-gap: 28px; }
+  .pick-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pick:nth-child(4n+1)::before { display: block; }
+  .pick:nth-child(2n+1)::before { display: none; }
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 28px; }
 }
 @media (max-width: 720px) {
   .seg button span { display: none; }
@@ -199,7 +201,9 @@ html[data-theme="dark"] .more:hover { color: #131313; }
   .lead { grid-template-columns: 1fr; gap: 16px; }
   .lead .sum { font-size: 15px; }
   .pick-grid { grid-template-columns: 1fr; }
-  .pick, .pick + .pick, .pick:nth-child(4n+1) { padding: 22px 0; border-left: 0; }
+  .pick { padding: 22px 0; }
+  .pick::before, .pick:nth-child(4n+1)::before { display: none; }
+  .pick .fig.ph span { font-size: 9px; letter-spacing: .14em; padding: 0 6px; }
   .pick { display: grid; grid-template-columns: 1fr 112px; gap: 4px 14px; }
   .pick .fig { grid-column: 2; grid-row: 1 / span 3; aspect-ratio: 1; margin: 0; }
   .pick .body { grid-column: 1; grid-row: 1; }

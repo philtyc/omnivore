@@ -52,14 +52,15 @@
       `<span class="dot"></span><span>${withDate ? md(i.t0) + " " : ""}${hm(i.t0)}</span>${flags}</div>`;
   }
   function fig(i) {
-    if (!i.img) return "";
+    if (!i.img) return ph(i);
     return `<a class="fig" href="${esc(i.u)}" target="_blank" rel="noopener"><img src="${esc(i.img)}" alt="" loading="lazy" referrerpolicy="no-referrer"></a>`;
   }
+  const ph = i => `<a class="fig ph" href="${esc(i.u)}" target="_blank" rel="noopener"><span>${esc(i.s)}</span></a>`;
   const orig = i => (i.o ? `<p class="orig">${esc(i.o)}</p>` : "");
   const link = i => `<a href="${esc(i.u)}" target="_blank" rel="noopener">${esc(i.t)}</a>`;
 
   function card(i) {
-    return `<article class="card${i.img ? "" : " noimg"}">${fig(i)}${meta(i)}<h3 class="title">${link(i)}</h3>${orig(i)}<p class="sum">${esc(i.z)}</p></article>`;
+    return `<article class="card" data-id="${i.id}">${fig(i)}${meta(i)}<h3 class="title">${link(i)}</h3>${orig(i)}<p class="sum">${esc(i.z)}</p></article>`;
   }
 
   function renderPicks() {
@@ -72,10 +73,10 @@
     const pd = D.pickDate ? D.pickDate.replace(/-/g, ".") : "";
     $("#picks").innerHTML =
       `<div class="sec-head"><h2>今日精选</h2><span class="en">Editor's Picks · ${esc(pd)}</span></div>` +
-      `<article class="lead">${lead.img ? fig(lead) : "<div></div>"}<div class="lead-body"><span class="num">01</span>${meta(lead, true)}` +
+      `<article class="lead" data-id="${lead.id}">${fig(lead)}<div class="lead-body"><span class="num">01</span>${meta(lead, true)}` +
       `<h3 class="title">${link(lead)}</h3>${orig(lead)}<p class="sum">${esc(lead.z)}</p></div></article>` +
       `<div class="pick-grid">` +
-      rest.map((i, k) => `<article class="pick">${fig(i)}<div class="body"><span class="num">${pad(k + 2)}</span>${meta(i, true)}` +
+      rest.map((i, k) => `<article class="pick" data-id="${i.id}">${fig(i)}<div class="body"><span class="num">${pad(k + 2)}</span>${meta(i, true)}` +
         `<h3 class="title">${link(i)}</h3></div><p class="sum">${esc(i.z)}</p></article>`).join("") +
       `</div>`;
   }
@@ -110,14 +111,6 @@
     box.insertAdjacentHTML("beforeend", html);
     shown += PAGE;
     $("#more").hidden = shown >= list.length;
-    box.querySelectorAll("img:not([data-w])").forEach(img => {
-      img.dataset.w = 1;
-      img.addEventListener("error", () => {
-        const a = img.closest(".fig"), art = img.closest("article");
-        if (art && art.classList.contains("card")) art.classList.add("noimg");
-        a && a.remove();
-      });
-    });
   }
 
   function select(k) {
@@ -145,6 +138,16 @@
     if (window.scrollY > top) window.scrollTo({ top, behavior: "smooth" });
   });
   window.addEventListener("hashchange", () => select(decodeURIComponent(location.hash.slice(1)) || "all"));
+  // 图片加载失败：换成同尺寸的占位块（来源名）
+  document.addEventListener("error", e => {
+    const img = e.target;
+    if (img.tagName !== "IMG") return;
+    const a = img.closest(".fig");
+    if (!a) return;
+    const art = img.closest("article"), id = art && art.dataset.id;
+    a.classList.add("ph");
+    a.innerHTML = `<span>${esc(id && byId[id] ? byId[id].s : "")}</span>`;
+  }, true);
   $("#more").addEventListener("click", () => renderFeed(false));
 
   $("#foot-sources").textContent = "信源：" + [...new Set(D.items.map(i => i.s))].join(" · ");
