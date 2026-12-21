@@ -117,7 +117,7 @@ main { max-width: 1320px; margin: 0 auto; padding: 0 var(--pad); }
 .sum { color: var(--ink-2); margin: 10px 0 0; font-size: 14.5px; }
 
 .fig { display: block; position: relative; overflow: hidden; background: var(--fig); aspect-ratio: 4 / 3; margin-bottom: 14px; }
-.fig img { transition: transform .5s ease; }
+.fig img { transition: transform .5s ease; object-position: 50% 22%; } /* 竖图 / 方图裁切时偏上，保住人脸 */
 a.fig:hover img { transform: scale(1.025); }
 
 /* —— 今日精选 —— */

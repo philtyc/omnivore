@@ -10,6 +10,7 @@ import email.utils
 import hashlib
 import html
 import json
+import urllib.parse
 import re
 import subprocess
 import sys
@@ -138,6 +139,32 @@ def parse_feed(raw):
                 "publisher": "",
             })
     return out
+
+
+def resolve_gnews(link):
+    """Google 新闻的链接是加密跳转，换回原文地址（失败就原样返回）。"""
+    m = re.search(r"news\.google\.com/(?:rss/)?articles/([^?/]+)", link)
+    if not m:
+        return link
+    gid = m.group(1)
+    try:
+        page = get(f"https://news.google.com/articles/{gid}", timeout=15).decode("utf-8", "ignore")
+        sg = re.search(r'data-n-a-sg="([^"]+)"', page).group(1)
+        ts = re.search(r'data-n-a-ts="([^"]+)"', page).group(1)
+        inner = ('["garturlreq",[["X","X",["X","X"],null,null,1,1,"US:en",null,1,null,null,null,null,null,0,1],'
+                 f'"X","X",1,[1,1,1],1,1,null,0,0,null,0],"{gid}",{ts},"{sg}"]')
+        body = "f.req=" + urllib.parse.quote(json.dumps([[["Fbv4je", inner, None, "generic"]]]))
+        r = subprocess.run(["curl", "-s", "-m", "15", "-A", UA, "-H", "Content-Type: application/x-www-form-urlencoded;charset=UTF-8",
+                            "--data", body, "https://news.google.com/_/DotsSplashUi/data/batchexecute"], capture_output=True)
+        u = re.search(r'\[\\"garturlres\\",\\"(.*?)\\"', r.stdout.decode("utf-8", "ignore"))
+        if u:
+            real = u.group(1).replace("\\\\", "\\")  # 返回内容转义了两层，还原成正常网址
+            real = json.loads('"' + real + '"')
+            if real.startswith("http"):
+                return real
+    except Exception:
+        pass
+    return link
 
 
 def og_image(url):
@@ -285,8 +312,13 @@ def main():
                 added += 1
             report.append(f"  ✓ {src['name']}: 新增 {added}")
 
-    # 没图的去文章页里找封面图（新闻搜索的链接是跳转链接，跳过）
-    need = [n for n in new if not n["image"] and not n["gnews"]]
+    # 新闻搜索的链接先换回原文地址（读者点开直接到原文，也能找到封面图）
+    gn = [n for n in new if n["gnews"]]
+    with cf.ThreadPoolExecutor(6) as ex:
+        for n, real in zip(gn, ex.map(lambda n: resolve_gnews(n["link"]), gn)):
+            n["link"] = real
+    # 没图的去文章页里找封面图
+    need = [n for n in new if not n["image"] and "news.google.com" not in n["link"]]
     with cf.ThreadPoolExecutor(16) as ex:
         for n, img in zip(need, ex.map(lambda n: og_image(n["link"]), need)):
             n["image"] = img
