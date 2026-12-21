@@ -29,10 +29,10 @@
   }
   tick(); setInterval(tick, 20000);
   // 只显示更新时间：Update: yymmdd hh:mm
-  // 更新时间：生成时是北京时间，换算成读者所在时区，格式 yymmdd hh:mm
+  // 更新时间：生成时是北京时间，换算成读者所在时区，格式 yyyy/mm/dd hh:mm
   const bt = new Date(D.built.replace(" ", "T") + ":00+08:00");
   const upd = isNaN(bt) ? esc(D.built)
-    : `${String(bt.getFullYear()).slice(2)}${pad(bt.getMonth() + 1)}${pad(bt.getDate())} ${hm(bt)}`;
+    : `${bt.getFullYear()}/${pad(bt.getMonth() + 1)}/${pad(bt.getDate())} ${hm(bt)}`;
   $("#stats").innerHTML = `<span>Update: <b>${upd}</b></span>`;
 
   // 导航

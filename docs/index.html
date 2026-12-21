@@ -20,7 +20,11 @@
 <header class="mast">
   <div class="mast-top">
     <span id="today"></span>
-    <span class="mast-top-r"><button class="mode" id="mode" type="button"></button></span>
+    <span class="mast-top-r"><span class="seg" role="radiogroup" aria-label="外观">
+      <button type="button" role="radio" data-m="light" title="浅色"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3.2"/><path d="M8 1.2v1.6M8 13.2v1.6M1.2 8h1.6M13.2 8h1.6M3.2 3.2l1.1 1.1M11.7 11.7l1.1 1.1M3.2 12.8l1.1-1.1M11.7 4.3l1.1-1.1"/></svg><span>浅色</span></button>
+      <button type="button" role="radio" data-m="dark" title="深色"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13.2 10.1A5.6 5.6 0 0 1 5.9 2.8a5.6 5.6 0 1 0 7.3 7.3z"/></svg><span>深色</span></button>
+      <button type="button" role="radio" data-m="auto" title="跟随系统"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.6"/><path d="M8 2.4v11.2A5.6 5.6 0 0 0 8 2.4z" class="fill"/></svg><span>自动</span></button>
+    </span></span>
   </div>
   <div class="mast-title">
     <h1>杂食动物</h1>
@@ -46,17 +50,18 @@
 <script src="data.js"></script>
 <script src="app.js"></script>
 <script>
+  // 外观：浅色 / 深色 / 自动（跟随系统），像 macOS 的外观设置
   (function () {
-    var root = document.documentElement, btn = document.getElementById("mode");
-    var sys = window.matchMedia("(prefers-color-scheme: dark)");
-    function isDark() { return root.dataset.theme ? root.dataset.theme === "dark" : sys.matches; }
-    function label() { btn.textContent = isDark() ? "☀ 浅色" : "☾ 深色"; }
-    btn.addEventListener("click", function () {
-      var next = isDark() ? "light" : "dark";
-      root.dataset.theme = next; localStorage.setItem("zsdw-mode", next); label();
-    });
-    sys.addEventListener && sys.addEventListener("change", label);
-    label();
+    var root = document.documentElement;
+    var btns = document.querySelectorAll(".seg button");
+    function current() { return localStorage.getItem("zsdw-mode") || "auto"; }
+    function apply(m) {
+      if (m === "auto") { localStorage.removeItem("zsdw-mode"); delete root.dataset.theme; }
+      else { localStorage.setItem("zsdw-mode", m); root.dataset.theme = m; }
+      btns.forEach(function (b) { b.setAttribute("aria-checked", b.dataset.m === m ? "true" : "false"); });
+    }
+    btns.forEach(function (b) { b.addEventListener("click", function () { apply(b.dataset.m); }); });
+    apply(current());
   })();
 </script>
 </body>
