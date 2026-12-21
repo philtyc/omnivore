@@ -17,10 +17,23 @@
 
   // 刊头
   const now = new Date();
-  $("#today").textContent = `${now.getFullYear()}.${pad(now.getMonth() + 1)}.${pad(now.getDate())} · ${WEEK[now.getDay()]}`;
+  // 刊头日期 + 时间：跟随读者设备的时区，每 20 秒刷新
+  let tz = "";
+  try {
+    tz = new Intl.DateTimeFormat("en-US", { timeZoneName: "short" }).formatToParts(new Date())
+      .find(p => p.type === "timeZoneName").value;
+  } catch (e) {}
+  function tick() {
+    const n = new Date();
+    $("#today").textContent = `${n.getFullYear()}.${pad(n.getMonth() + 1)}.${pad(n.getDate())} · ${WEEK[n.getDay()]} · ${hm(n)}${tz ? " " + tz : ""}`;
+  }
+  tick(); setInterval(tick, 20000);
   // 只显示更新时间：Update: yymmdd hh:mm
-  const bt = /(\d{2})(\d{2})-(\d{2})-(\d{2}) (\d{2}:\d{2})/.exec(D.built);
-  $("#stats").innerHTML = `<span>Update: <b>${bt ? bt[2] + bt[3] + bt[4] + " " + bt[5] : esc(D.built)}</b></span>`;
+  // 更新时间：生成时是北京时间，换算成读者所在时区，格式 yymmdd hh:mm
+  const bt = new Date(D.built.replace(" ", "T") + ":00+08:00");
+  const upd = isNaN(bt) ? esc(D.built)
+    : `${String(bt.getFullYear()).slice(2)}${pad(bt.getMonth() + 1)}${pad(bt.getDate())} ${hm(bt)}`;
+  $("#stats").innerHTML = `<span>Update: <b>${upd}</b></span>`;
 
   // 导航
   const count = f => D.items.filter(f).length;
