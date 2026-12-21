@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<title>杂食动物 · The Omnivore</title>
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#131313" media="(prefers-color-scheme: dark)">
+<script>
+  // 记住手动选的深浅色；没选过就跟随系统
+  (function () {
+    var m = localStorage.getItem("zsdw-mode");
+    if (m) document.documentElement.dataset.theme = m;
+  })();
+</script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="mast">
+  <div class="mast-top">
+    <span id="today"></span>
+    <span class="mast-top-r"><button class="mode" id="mode" type="button"></button></span>
+  </div>
+  <div class="mast-title">
+    <h1>杂食动物</h1>
+    <div class="mast-en">The Omnivore</div>
+  </div>
+  <div class="mast-stats" id="stats"></div>
+</header>
+
+<nav class="tabs" id="tabs" aria-label="分类"></nav>
+
+<main>
+  <section id="picks" class="picks"></section>
+  <section id="feed" class="feed"></section>
+  <div class="more-wrap"><button id="more" class="more" type="button">更多</button></div>
+</main>
+
+<footer class="foot">
+  <div class="foot-brand">杂食动物 <span>The Omnivore</span></div>
+  <p id="foot-sources"></p>
+  <p class="foot-note">内容来自各媒体公开订阅源，由 Claude 翻译摘要。点标题看原文。</p>
+</footer>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script>
+  (function () {
+    var root = document.documentElement, btn = document.getElementById("mode");
+    var sys = window.matchMedia("(prefers-color-scheme: dark)");
+    function isDark() { return root.dataset.theme ? root.dataset.theme === "dark" : sys.matches; }
+    function label() { btn.textContent = isDark() ? "☀ 浅色" : "☾ 深色"; }
+    btn.addEventListener("click", function () {
+      var next = isDark() ? "light" : "dark";
+      root.dataset.theme = next; localStorage.setItem("zsdw-mode", next); label();
+    });
+    sys.addEventListener && sys.addEventListener("change", label);
+    label();
+  })();
+</script>
+</body>
+</html>

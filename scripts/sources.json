@@ -1,0 +1,219 @@
+{
+  "categories": [
+    {
+      "id": "fashion",
+      "name": "时尚潮流"
+    },
+    {
+      "id": "life",
+      "name": "生活方式"
+    },
+    {
+      "id": "tech",
+      "name": "科技 AI"
+    },
+    {
+      "id": "auto",
+      "name": "汽车"
+    },
+    {
+      "id": "sport",
+      "name": "运动户外"
+    }
+  ],
+  "focus": [
+    {
+      "id": "fujiwara",
+      "name": "藤原浩",
+      "pattern": "fujiwara|藤原ヒロシ|藤原浩|fragment design|フラグメント|闪电标"
+    },
+    {
+      "id": "nike",
+      "name": "Nike",
+      "pattern": "\\bnike\\b|耐克|ナイキ|\\bjordan brand\\b|air jordan"
+    },
+    {
+      "id": "on",
+      "name": "On",
+      "pattern": "\\bon running\\b|\\bon holding\\b|昂跑|cloudmonster|cloudsurfer|cloudtilt|\\bonrunning\\b"
+    },
+    {
+      "id": "acquired",
+      "name": "Acquired",
+      "pattern": "\\bacquired podcast\\b|\\bacquired\\.fm\\b"
+    },
+    {
+      "id": "system",
+      "name": "System",
+      "pattern": "system magazine|system mag\\b"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Hypebeast",
+      "url": "https://hypebeast.cn/feed",
+      "cat": "fashion",
+      "lang": "zh"
+    },
+    {
+      "name": "Highsnobiety",
+      "url": "https://www.highsnobiety.com/feed/",
+      "cat": "fashion"
+    },
+    {
+      "name": "FASHIONSNAP",
+      "url": "https://www.fashionsnap.com/rss.xml",
+      "cat": "fashion",
+      "lang": "ja"
+    },
+    {
+      "name": "GQ",
+      "url": "https://www.gq.com/feed/rss",
+      "cat": "fashion"
+    },
+    {
+      "name": "Vogue",
+      "url": "https://www.vogue.com/feed/rss",
+      "cat": "fashion"
+    },
+    {
+      "name": "Monocle",
+      "url": "https://monocle.com/feed/",
+      "cat": "life"
+    },
+    {
+      "name": "Wallpaper*",
+      "url": "https://www.wallpaper.com/rss",
+      "cat": "life"
+    },
+    {
+      "name": "Eater",
+      "url": "https://www.eater.com/rss/index.xml",
+      "cat": "life"
+    },
+    {
+      "name": "Bon Appétit",
+      "url": "https://www.bonappetit.com/feed/rss",
+      "cat": "life"
+    },
+    {
+      "name": "Condé Nast Traveler",
+      "url": "https://www.cntraveler.com/feed/rss",
+      "cat": "life"
+    },
+    {
+      "name": "CN Traveller",
+      "url": "https://www.cntraveller.com/feed/rss",
+      "cat": "life"
+    },
+    {
+      "name": "The Verge",
+      "url": "https://www.theverge.com/rss/index.xml",
+      "cat": "tech"
+    },
+    {
+      "name": "WIRED",
+      "url": "https://www.wired.com/feed/rss",
+      "cat": "tech"
+    },
+    {
+      "name": "Engadget",
+      "url": "https://www.engadget.com/rss.xml",
+      "cat": "tech"
+    },
+    {
+      "name": "少数派",
+      "url": "https://sspai.com/feed",
+      "cat": "tech",
+      "lang": "zh"
+    },
+    {
+      "name": "爱范儿",
+      "url": "https://www.ifanr.com/feed",
+      "cat": "tech",
+      "lang": "zh"
+    },
+    {
+      "name": "Autocar",
+      "url": "https://www.autocar.co.uk/rss",
+      "cat": "auto"
+    },
+    {
+      "name": "Carscoops",
+      "url": "https://www.carscoops.com/feed/",
+      "cat": "auto"
+    },
+    {
+      "name": "Motor1",
+      "url": "https://www.motor1.com/rss/news/all/",
+      "cat": "auto"
+    },
+    {
+      "name": "The Drive",
+      "url": "https://www.thedrive.com/feed",
+      "cat": "auto"
+    },
+    {
+      "name": "Runner's World",
+      "url": "https://www.runnersworld.com/rss/all.xml/",
+      "cat": "sport"
+    },
+    {
+      "name": "Outside",
+      "url": "https://www.outsideonline.com/feed/",
+      "cat": "sport"
+    },
+    {
+      "name": "GearJunkie",
+      "url": "https://gearjunkie.com/feed",
+      "cat": "sport"
+    },
+    {
+      "name": "Gear Patrol",
+      "url": "https://www.gearpatrol.com/feed/",
+      "cat": "sport"
+    },
+    {
+      "name": "Acquired",
+      "url": "https://feeds.transistor.fm/acquired",
+      "cat": "tech",
+      "focus": "acquired",
+      "max": 2,
+      "days": 90
+    },
+    {
+      "name": "新闻搜索 · 藤原浩",
+      "url": "https://news.google.com/rss/search?q=%E8%97%A4%E5%8E%9F%E3%83%92%E3%83%AD%E3%82%B7+when:14d&hl=ja&gl=JP&ceid=JP:ja",
+      "cat": "fashion",
+      "focus": "fujiwara",
+      "max": 8,
+      "gnews": true,
+      "lang": "ja"
+    },
+    {
+      "name": "新闻搜索 · System",
+      "url": "https://news.google.com/rss/search?q=%22System+magazine%22+fashion+when:90d&hl=en-US&gl=US&ceid=US:en",
+      "cat": "fashion",
+      "focus": "system",
+      "max": 5,
+      "gnews": true,
+      "days": 90
+    },
+    {
+      "name": "新闻搜索 · On",
+      "url": "https://news.google.com/rss/search?q=%22On+Running%22+shoe+OR+%22On+Holding%22+OR+Cloudmonster+when:14d&hl=en-US&gl=US&ceid=US:en",
+      "cat": "sport",
+      "focus": "on",
+      "max": 6,
+      "gnews": true
+    },
+    {
+      "name": "新闻搜索 · Nike",
+      "url": "https://news.google.com/rss/search?q=Nike+sneaker+OR+collaboration+when:14d&hl=en-US&gl=US&ceid=US:en",
+      "cat": "fashion",
+      "focus": "nike",
+      "max": 6,
+      "gnews": true
+    }
+  ]
+}

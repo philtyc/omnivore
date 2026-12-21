@@ -1,0 +1,142 @@
+(function () {
+  const D = window.ZSDW;
+  const PAGE = 45;
+  const WEEK = ["星期日", "星期一", "星期二", "星期三", "星期四", "星期五", "星期六"];
+  const catName = Object.fromEntries(D.cats.map(c => [c.id, c.name]));
+  const focusName = Object.fromEntries(D.focus.map(f => [f.id, f.name]));
+  const byId = Object.fromEntries(D.items.map(i => [i.id, i]));
+  D.items.forEach(i => { i.t0 = new Date(i.d + "Z"); });
+  D.items.sort((a, b) => b.t0 - a.t0);
+
+  const $ = s => document.querySelector(s);
+  const esc = s => String(s || "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const pad = n => String(n).padStart(2, "0");
+  const dayKey = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+  const hm = d => `${pad(d.getHours())}:${pad(d.getMinutes())}`;
+  const md = d => `${d.getMonth() + 1}/${d.getDate()}`;
+
+  // 刊头
+  const now = new Date();
+  $("#today").textContent = `${now.getFullYear()}.${pad(now.getMonth() + 1)}.${pad(now.getDate())} · ${WEEK[now.getDay()]}`;
+  const oldest = D.items.reduce((m, i) => (i.t0 < m ? i.t0 : m), now);
+  const recent = D.items.filter(i => now - i.t0 < 15 * 864e5);
+  const from = recent.reduce((m, i) => (i.t0 < m ? i.t0 : m), now);
+  $("#stats").innerHTML =
+    `<span><b>${D.items.length}</b> 篇</span><span>覆盖 <b>${md(from)} — ${md(now)}</b></span>` +
+    `<span>来自 <b>${D.sources}</b> 个信源</span><span>更新于 <b>${esc(D.built)}</b></span>`;
+
+  // 导航
+  const count = f => D.items.filter(f).length;
+  const tabs = [{ key: "all", label: "全部", n: D.items.length }]
+    .concat(D.cats.map(c => ({ key: c.id, label: c.name, n: count(i => i.c === c.id) })));
+  const focusTabs = D.focus.map(f => ({ key: "f:" + f.id, label: f.name, n: count(i => i.f.includes(f.id)), focus: true }))
+    .filter(t => t.n > 0);
+  $("#tabs").innerHTML =
+    tabs.map(t => `<button class="tab" data-k="${t.key}">${esc(t.label)}<sup>${t.n}</sup></button>`).join("") +
+    (focusTabs.length ? `<span class="tab-sep"></span><span class="tab-label">我的关注</span>` : "") +
+    focusTabs.map(t => `<button class="tab focus-tab" data-k="${t.key}">${esc(t.label)}<sup>${t.n}</sup></button>`).join("");
+
+  function meta(i, withDate) {
+    const flags = i.f.map(f => `<span class="flag">${esc(focusName[f] || f)}</span>`).join("");
+    return `<div class="meta"><span class="src">${esc(i.s)}</span><span class="dot"></span><span>${esc(catName[i.c] || "")}</span>` +
+      `<span class="dot"></span><span>${withDate ? md(i.t0) + " " : ""}${hm(i.t0)}</span>${flags}</div>`;
+  }
+  function fig(i) {
+    if (!i.img) return "";
+    return `<a class="fig" href="${esc(i.u)}" target="_blank" rel="noopener"><img src="${esc(i.img)}" alt="" loading="lazy" referrerpolicy="no-referrer"></a>`;
+  }
+  const orig = i => (i.o ? `<p class="orig">${esc(i.o)}</p>` : "");
+  const link = i => `<a href="${esc(i.u)}" target="_blank" rel="noopener">${esc(i.t)}</a>`;
+
+  function card(i) {
+    return `<article class="card${i.img ? "" : " noimg"}">${fig(i)}${meta(i)}<h3 class="title">${link(i)}</h3>${orig(i)}<p class="sum">${esc(i.z)}</p></article>`;
+  }
+
+  function renderPicks() {
+    const picks = D.picks.map(id => byId[id]).filter(Boolean);
+    if (!picks.length) { $("#picks").innerHTML = ""; return; }
+    // 头条优先用有图的那篇
+    const li = Math.max(0, picks.findIndex(i => i.img));
+    const lead = picks[li];
+    const rest = picks.filter((_, k) => k !== li);
+    const pd = D.pickDate ? D.pickDate.replace(/-/g, ".") : "";
+    $("#picks").innerHTML =
+      `<div class="sec-head"><h2>今日精选</h2><span class="en">Editor's Picks · ${esc(pd)}</span></div>` +
+      `<article class="lead">${lead.img ? fig(lead) : "<div></div>"}<div class="lead-body"><span class="num">01</span>${meta(lead, true)}` +
+      `<h3 class="title">${link(lead)}</h3>${orig(lead)}<p class="sum">${esc(lead.z)}</p></div></article>` +
+      `<div class="pick-grid">` +
+      rest.map((i, k) => `<article class="pick">${fig(i)}<div class="body"><span class="num">${pad(k + 2)}</span>${meta(i, true)}` +
+        `<h3 class="title">${link(i)}</h3></div><p class="sum">${esc(i.z)}</p></article>`).join("") +
+      `</div>`;
+  }
+
+  let list = [], shown = 0, key = "all";
+  function renderFeed(reset) {
+    const box = $("#feed");
+    if (reset) { box.innerHTML = ""; shown = 0; }
+    const slice = list.slice(shown, shown + PAGE);
+    let html = "", lastDay = shown ? dayKey(list[shown - 1].t0) : null, open = false;
+    if (shown && slice.length) {
+      // 接着上一页的最后一组
+      const lastGrid = box.querySelector(".grid:last-of-type");
+      if (lastGrid && dayKey(slice[0].t0) === lastDay) {
+        let k = 0;
+        while (k < slice.length && dayKey(slice[k].t0) === lastDay) k++;
+        lastGrid.insertAdjacentHTML("beforeend", slice.slice(0, k).map(card).join(""));
+        slice.splice(0, k);
+      }
+    }
+    for (const i of slice) {
+      const dk = dayKey(i.t0);
+      if (dk !== lastDay) {
+        if (open) html += "</div>";
+        html += `<div class="day-head"><b>${i.t0.getMonth() + 1}月${i.t0.getDate()}日</b>${WEEK[i.t0.getDay()]}</div><div class="grid">`;
+        open = true; lastDay = dk;
+      }
+      html += card(i);
+    }
+    if (open) html += "</div>";
+    if (!list.length) html = `<div class="empty">这里暂时还没有内容</div>`;
+    box.insertAdjacentHTML("beforeend", html);
+    shown += PAGE;
+    $("#more").hidden = shown >= list.length;
+    box.querySelectorAll("img:not([data-w])").forEach(img => {
+      img.dataset.w = 1;
+      img.addEventListener("error", () => {
+        const a = img.closest(".fig"), art = img.closest("article");
+        if (art && art.classList.contains("card")) art.classList.add("noimg");
+        a && a.remove();
+      });
+    });
+  }
+
+  function select(k) {
+    key = tabs.concat(focusTabs).some(t => t.key === k) ? k : "all";
+    document.querySelectorAll(".tab").forEach(b => b.classList.toggle("on", b.dataset.k === key));
+    if (key === "all") list = D.items;
+    else if (key.startsWith("f:")) list = D.items.filter(i => i.f.includes(key.slice(2)));
+    else list = D.items.filter(i => i.c === key);
+    $("#picks").style.display = key === "all" ? "" : "none";
+    if (key === "all") renderPicks();
+    renderFeed(true);
+    const head = key === "all" ? null : (tabs.concat(focusTabs).find(t => t.key === key) || {}).label;
+    if (head) $("#feed").insertAdjacentHTML("afterbegin", `<div class="sec-head"><h2>${esc(head)}</h2><span class="en">${list.length} 篇</span></div>`);
+    else $("#feed").insertAdjacentHTML("afterbegin", `<div class="sec-head"><h2>全部内容</h2><span class="en">All Stories</span></div>`);
+    const active = document.querySelector(".tab.on");
+    active && active.scrollIntoView({ block: "nearest", inline: "center" });
+  }
+
+  $("#tabs").addEventListener("click", e => {
+    const b = e.target.closest(".tab");
+    if (!b) return;
+    location.hash = b.dataset.k === "all" ? "" : b.dataset.k;
+    if (b.dataset.k === "all") select("all");
+    const top = $("#tabs").offsetTop;
+    if (window.scrollY > top) window.scrollTo({ top, behavior: "smooth" });
+  });
+  window.addEventListener("hashchange", () => select(decodeURIComponent(location.hash.slice(1)) || "all"));
+  $("#more").addEventListener("click", () => renderFeed(false));
+
+  $("#foot-sources").textContent = "信源：" + [...new Set(D.items.map(i => i.s))].join(" · ");
+  select(decodeURIComponent(location.hash.slice(1)) || "all");
+})();

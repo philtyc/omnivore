@@ -1,0 +1,241 @@
+#!/usr/bin/env python3
+"""抓取所有信源的新文章，写入 data/pending.json（等待 Claude 翻译）。
+
+用法：python3 scripts/fetch.py [--days 14]
+只用 Python 自带库，不需要安装任何东西。
+"""
+import argparse
+import concurrent.futures as cf
+import email.utils
+import hashlib
+import html
+import json
+import re
+import subprocess
+import sys
+
+import xml.etree.ElementTree as ET
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+DATA = ROOT / "data"
+UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Safari/537.36"
+
+
+NS = {
+    "media": "http://search.yahoo.com/mrss/",
+    "content": "http://purl.org/rss/1.0/modules/content/",
+    "atom": "http://www.w3.org/2005/Atom",
+    "dc": "http://purl.org/dc/elements/1.1/",
+    "itunes": "http://www.itunes.com/dtds/podcast-1.0.dtd",
+}
+
+
+def get(url, timeout=20):
+    # 用 macOS 自带的 curl（证书走系统钥匙串，比 Python 自带的稳）
+    r = subprocess.run(["curl", "-sL", "--compressed", "-m", str(timeout), "-A", UA, "-f", url],
+                       capture_output=True)
+    if r.returncode != 0:
+        raise RuntimeError(f"curl 退出码 {r.returncode}")
+    return r.stdout
+
+
+def clean_text(s, limit=600):
+    if not s:
+        return ""
+    s = re.sub(r"<(script|style)[^>]*>.*?</\1>", " ", s, flags=re.S | re.I)
+    s = re.sub(r"<[^>]+>", " ", s)
+    s = html.unescape(s)
+    s = re.sub(r"\s+", " ", s).strip()
+    return s[:limit]
+
+
+def first_img(s):
+    if not s:
+        return ""
+    m = re.search(r"<img[^>]+src=[\"']([^\"']+)[\"']", s, flags=re.I)
+    return html.unescape(m.group(1)) if m else ""
+
+
+def parse_date(s):
+    if not s:
+        return None
+    s = s.strip()
+    try:
+        d = email.utils.parsedate_to_datetime(s)
+    except Exception:
+        d = None
+    if d is None:
+        try:
+            d = datetime.fromisoformat(s.replace("Z", "+00:00"))
+        except Exception:
+            return None
+    if d.tzinfo is None:
+        d = d.replace(tzinfo=timezone.utc)
+    return d.astimezone(timezone.utc)
+
+
+def txt(el, path):
+    x = el.find(path, NS)
+    return (x.text or "").strip() if x is not None and x.text else ""
+
+
+def parse_feed(raw):
+    raw = re.sub(rb"^\s+", b"", raw)
+    root = ET.fromstring(raw)
+    out = []
+    items = root.findall(".//item")
+    if items:
+        for it in items:
+            content = txt(it, "content:encoded")
+            desc = txt(it, "description")
+            img = ""
+            for p in ("media:content", "media:thumbnail", "media:group/media:content"):
+                x = it.find(p, NS)
+                if x is not None and x.get("url") and not x.get("medium") in ("video", "audio"):
+                    img = x.get("url")
+                    break
+            if not img:
+                enc = it.find("enclosure")
+                if enc is not None and (enc.get("type") or "").startswith("image"):
+                    img = enc.get("url")
+            if not img:
+                x = it.find("itunes:image", NS)
+                if x is not None:
+                    img = x.get("href") or ""
+            img = img or first_img(content) or first_img(desc)
+            src = it.find("source")
+            out.append({
+                "title": clean_text(txt(it, "title"), 300),
+                "link": txt(it, "link"),
+                "date": parse_date(txt(it, "pubDate") or txt(it, "dc:date")),
+                "desc": clean_text(desc or content),
+                "image": img,
+                "publisher": (src.text or "").strip() if src is not None and src.text else "",
+            })
+    else:
+        for it in root.findall("atom:entry", NS):
+            link = ""
+            for l in it.findall("atom:link", NS):
+                if l.get("rel", "alternate") == "alternate":
+                    link = l.get("href")
+                    break
+            content = txt(it, "atom:content")
+            summ = txt(it, "atom:summary")
+            img = ""
+            x = it.find("media:thumbnail", NS)
+            if x is None:
+                x = it.find("media:content", NS)
+            if x is not None:
+                img = x.get("url") or ""
+            out.append({
+                "title": clean_text(txt(it, "atom:title"), 300),
+                "link": link,
+                "date": parse_date(txt(it, "atom:published") or txt(it, "atom:updated")),
+                "desc": clean_text(summ or content),
+                "image": img or first_img(content) or first_img(summ),
+                "publisher": "",
+            })
+    return out
+
+
+def og_image(url):
+    try:
+        page = get(url, timeout=12)[:300000].decode("utf-8", "ignore")
+    except Exception:
+        return ""
+    for pat in (r'<meta[^>]+property=["\']og:image["\'][^>]+content=["\']([^"\']+)',
+                r'<meta[^>]+content=["\']([^"\']+)["\'][^>]+property=["\']og:image',
+                r'<meta[^>]+name=["\']twitter:image["\'][^>]+content=["\']([^"\']+)'):
+        m = re.search(pat, page, flags=re.I)
+        if m:
+            return html.unescape(m.group(1))
+    return ""
+
+
+def item_id(link):
+    return hashlib.sha1(link.encode()).hexdigest()[:12]
+
+
+def load(path, default):
+    return json.loads(path.read_text("utf-8")) if path.exists() else default
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--days", type=int, default=14)
+    ap.add_argument("--max", type=int, default=20, help="每个信源最多取几篇")
+    args = ap.parse_args()
+
+    cfg = json.loads((ROOT / "scripts" / "sources.json").read_text("utf-8"))
+    items = load(DATA / "items.json", [])
+    pending = load(DATA / "pending.json", [])
+    skipped = load(DATA / "skipped.json", [])
+    known = {i["id"] for i in items} | {i["id"] for i in pending} | set(skipped)
+    now = datetime.now(timezone.utc)
+
+    def fetch_source(src):
+        try:
+            return src, parse_feed(get(src["url"], timeout=src.get("timeout", 20))), None
+        except Exception as e:  # noqa
+            return src, [], str(e)[:120]
+
+    new = []
+    report = []
+    with cf.ThreadPoolExecutor(12) as ex:
+        for src, entries, err in ex.map(fetch_source, cfg["sources"]):
+            if err:
+                report.append(f"  ✗ {src['name']}: {err}")
+                continue
+            entries = [e for e in entries if e["link"] and e["title"] and e["date"] and e["date"] >= now - timedelta(days=src.get("days", args.days))]
+            entries.sort(key=lambda e: e["date"], reverse=True)
+            entries = entries[: src.get("max", args.max)]
+            added = 0
+            for e in entries:
+                iid = item_id(e["link"])
+                if iid in known:
+                    continue
+                known.add(iid)
+                title = e["title"]
+                source_name = src["name"]
+                if src.get("gnews"):
+                    # Google News 标题格式「标题 - 媒体名」
+                    if e["publisher"]:
+                        source_name = e["publisher"]
+                        title = re.sub(r"\s+-\s+" + re.escape(e["publisher"]) + r"$", "", title)
+                    e["desc"] = ""
+                new.append({
+                    "id": iid,
+                    "source": source_name,
+                    "cat": src["cat"],
+                    "focus": [src["focus"]] if src.get("focus") else [],
+                    "lang": src.get("lang", "en"),
+                    "link": e["link"],
+                    "date": e["date"].isoformat(),
+                    "image": e["image"] or "",
+                    "title": title,
+                    "desc": e["desc"],
+                    "gnews": bool(src.get("gnews")),
+                })
+                added += 1
+            report.append(f"  ✓ {src['name']}: 新增 {added}")
+
+    # 没图的去文章页里找封面图（新闻搜索的链接是跳转链接，跳过）
+    need = [n for n in new if not n["image"] and not n["gnews"]]
+    with cf.ThreadPoolExecutor(16) as ex:
+        for n, img in zip(need, ex.map(lambda n: og_image(n["link"]), need)):
+            n["image"] = img
+    for n in new:
+        if n["image"].startswith("//"):
+            n["image"] = "https:" + n["image"]
+
+    pending.extend(new)
+    DATA.mkdir(exist_ok=True)
+    (DATA / "pending.json").write_text(json.dumps(pending, ensure_ascii=False, indent=1), "utf-8")
+    print("\n".join(report))
+    print(f"本次新增 {len(new)} 篇，待翻译共 {len(pending)} 篇 → data/pending.json")
+
+
+if __name__ == "__main__":
+    sys.exit(main())

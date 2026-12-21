@@ -1,0 +1,110 @@
+#!/usr/bin/env python3
+"""把 Claude 写好的中文翻译（data/zh/*.tsv）合并进 data/items.json，再生成网页数据 docs/data.js。
+
+翻译文件格式：每行「id｜｜中文标题｜｜中文摘要」（也可用 TAB 分隔）；不值得看的写「id｜｜SKIP」。
+精选：data/picks.json，格式 {"2026-12-21": ["id1", "id2", ...]}，网页显示最新一天的。
+用法：python3 scripts/build.py
+"""
+import json
+import re
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+DATA = ROOT / "data"
+SHOW_DAYS = 14        # 网页显示最近几天
+FOCUS_DAYS = 90       # 「我的关注」保留更久
+KEEP_DAYS = 100       # items.json 里保留多久
+
+
+def load(p, default):
+    return json.loads(p.read_text("utf-8")) if p.exists() else default
+
+
+def main():
+    cfg = load(ROOT / "scripts/sources.json", {})
+    items = {i["id"]: i for i in load(DATA / "items.json", [])}
+    pending = load(DATA / "pending.json", [])
+    picks = load(DATA / "picks.json", {})
+
+    zh = {}
+    zh_files = sorted((DATA / "zh").glob("*.tsv"))
+    for f in zh_files:
+        for line in f.read_text("utf-8").replace("｜｜", "\t").splitlines():
+            parts = line.split("\t")
+            if len(parts) >= 3 and parts[0].strip():
+                zh[parts[0].strip()] = (parts[1].strip(), parts[2].strip())
+            elif len(parts) == 2 and parts[1].strip() == "SKIP":
+                zh[parts[0].strip()] = None  # 判断为不值得看，丢掉
+
+    seen = set(load(DATA / "skipped.json", []))
+    still = []
+    merged = skipped = 0
+    for p in pending:
+        if p["id"] in zh:
+            t = zh[p["id"]]
+            if t is None:
+                skipped += 1
+                seen.add(p["id"])
+                continue
+            p["title_zh"], p["summary_zh"] = t
+            p["focus_src"] = p.get("focus", [])
+            items[p["id"]] = p
+            merged += 1
+        else:
+            still.append(p)
+
+    focus_rules = [(f["id"], re.compile(f["pattern"], re.I)) for f in cfg["focus"]]
+    now = datetime.now(timezone.utc)
+    keep = []
+    for it in items.values():
+        if "focus_src" not in it:  # 信源自带的标签（如新闻搜索、Acquired）
+            it["focus_src"] = it.get("focus", []) if (it.get("gnews") or it.get("source") == "Acquired") else []
+        # 只看标题和中文摘要，英文简介里顺带提一句的不算
+        text = " ".join([it.get("title", ""), it.get("title_zh", ""), it.get("summary_zh", "")])
+        tags = set(it["focus_src"])
+        tags |= {fid for fid, rx in focus_rules if rx.search(text)}
+        it["focus"] = sorted(tags)
+        age = now - datetime.fromisoformat(it["date"])
+        if age <= timedelta(days=KEEP_DAYS):
+            keep.append(it)
+    keep.sort(key=lambda i: i["date"], reverse=True)
+
+    (DATA / "items.json").write_text(json.dumps(keep, ensure_ascii=False, indent=1), "utf-8")
+    (DATA / "skipped.json").write_text(json.dumps(sorted(seen)), "utf-8")
+    (DATA / "pending.json").write_text(json.dumps(still, ensure_ascii=False, indent=1), "utf-8")
+    # 已合并的翻译文件归档，避免重复
+    arch = DATA / "zh" / "done"
+    arch.mkdir(exist_ok=True)
+    for f in zh_files:
+        f.rename(arch / f.name)
+
+    latest = max(picks) if picks else None
+    pick_ids = picks.get(latest, []) if latest else []
+
+    show = []
+    for it in keep:
+        age = now - datetime.fromisoformat(it["date"])
+        if age <= timedelta(days=SHOW_DAYS) or (it["focus"] and age <= timedelta(days=FOCUS_DAYS)) or it["id"] in pick_ids:
+            show.append({
+                "id": it["id"], "s": it["source"], "c": it["cat"], "f": it["focus"],
+                "u": it["link"], "d": it["date"][:16], "img": it.get("image", ""),
+                "t": it["title_zh"], "z": it["summary_zh"], "o": it["title"] if it.get("lang") != "zh" else "",
+            })
+
+    out = {
+        "built": now.astimezone(timezone(timedelta(hours=8))).strftime("%Y-%m-%d %H:%M"),
+        "pickDate": latest,
+        "picks": [i for i in pick_ids if any(s["id"] == i for s in show)],
+        "cats": cfg["categories"],
+        "focus": [{"id": f["id"], "name": f["name"]} for f in cfg["focus"]],
+        "sources": len({s["s"] for s in show}),
+        "items": show,
+    }
+    (ROOT / "docs").mkdir(exist_ok=True)
+    (ROOT / "docs/data.js").write_text("window.ZSDW = " + json.dumps(out, ensure_ascii=False, separators=(",", ":")) + ";\n", "utf-8")
+    print(f"合并翻译 {merged} 篇，丢弃 {skipped} 篇，仍待翻译 {len(still)} 篇；网页显示 {len(show)} 篇，精选 {len(out['picks'])} 篇（{latest}）")
+
+
+if __name__ == "__main__":
+    main()
