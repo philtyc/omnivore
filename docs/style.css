@@ -262,7 +262,10 @@ html.theme-anim .seg-thumb { transition: transform .42s cubic-bezier(.3, 1.4, .5
 @media (prefers-reduced-motion: reduce) { .seg-thumb, html.theme-anim * { transition: none !important; } }
 
 /* 英文模式：所有标题统一用 Futura（中文字符回落到苹方） */
-body.lang-en { --fut-h: "Futura", "Futura PT", "Century Gothic", "Avenir Next", "PingFang SC", "Hiragino Sans", sans-serif; }
+:root { --fut-h: "Futura", "Futura PT", "Century Gothic", "Avenir Next", "PingFang SC", "Hiragino Sans", sans-serif; }
+/* 媒体名一律用 Futura（中文名回落到苹方）：本栏来源、底部信源表 */
+.src-list button, .dir-row a { font-family: var(--fut-h); }
+.src-list button { letter-spacing: .01em; }
 body.lang-en .sec-head h2,
 body.lang-en .day-head b,
 body.lang-en .foot-brand { font-family: var(--fut-h); font-weight: 700; letter-spacing: 0; }
