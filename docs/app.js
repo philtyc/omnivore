@@ -74,7 +74,7 @@
   } catch (e) {}
   function tick() {
     const n = new Date();
-    $("#today").textContent = `${t().today(n)} · ${hm(n)}${tz ? " " + tz : ""}`;
+    $("#today").innerHTML = `${esc(t().today(n))} · ${hm(n)}${tz ? `<span class="tz"> ${esc(tz)}</span>` : ""}`;
   }
   setInterval(tick, 20000);
   // 更新时间：生成时是北京时间，换算成读者所在时区，格式 yyyy/mm/dd hh:mm
