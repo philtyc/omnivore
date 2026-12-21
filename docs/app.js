@@ -204,6 +204,18 @@
     const sub = src || key !== "all" ? t().n(list.length) : t().allSub;
     $("#feed").insertAdjacentHTML("afterbegin",
       `<div class="sec-head"><h2>${esc(head)}${src ? `<span class="h-src"> · ${esc(srcLabel(src))}</span>` : ""}</h2><span class="en">${sub}</span></div>` + srcLine(base));
+    // 来源行（手机上可左右滑）：按能否继续滑动加淡出；选中的来源滑进可见区
+    const sl = $("#feed .src-list");
+    if (sl) {
+      const fade = () => {
+        sl.classList.toggle("more-l", sl.scrollLeft > 8);
+        sl.classList.toggle("more-r", sl.scrollLeft + sl.clientWidth < sl.scrollWidth - 8);
+      };
+      const on = sl.querySelector("button.on");
+      if (on && on.offsetLeft + on.offsetWidth > sl.clientWidth) sl.scrollLeft = on.offsetLeft - sl.offsetLeft - 24;
+      sl.addEventListener("scroll", fade, { passive: true });
+      fade();
+    }
     // 只横向滚动导航本身，把选中的标签带进可见区
     const bar = $("#tabs"), active = bar.querySelector(".tab.on");
     if (active) {
@@ -256,7 +268,11 @@
     bar.classList.toggle("more-r", bar.scrollLeft + bar.clientWidth < bar.scrollWidth - 2);
   }
   $("#tabs").addEventListener("scroll", edges, { passive: true });
-  window.addEventListener("resize", edges);
+  window.addEventListener("resize", () => {
+    edges();
+    const sl = $("#feed .src-list");
+    if (sl) sl.dispatchEvent(new Event("scroll"));
+  });
   $("#more").addEventListener("click", () => renderFeed(false));
 
   // 底部信源表：按分类列出，点名字去对方网站

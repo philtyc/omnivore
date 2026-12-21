@@ -246,8 +246,11 @@ body.lang-en .mast-en { font-family: var(--hei); letter-spacing: .3em; }
   .tab { padding: 15px 0 13px; font-size: 14px; }
   .tabs { gap: 20px; }
   .src-line { flex-direction: column; gap: 6px; margin-top: -8px; }
-  .src-list { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; gap: 16px; padding-bottom: 2px;
-    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent); }
+  .src-list { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; gap: 16px; padding-bottom: 2px; max-width: 100%; overscroll-behavior-x: contain; }
+  /* 只有还能往那边滑时才加淡出，滑到头就完整显示 */
+  .src-list.more-r { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent); }
+  .src-list.more-l { -webkit-mask-image: linear-gradient(to right, transparent, #000 28px); mask-image: linear-gradient(to right, transparent, #000 28px); }
+  .src-list.more-l.more-r { -webkit-mask-image: linear-gradient(to right, transparent, #000 28px, #000 calc(100% - 28px), transparent); mask-image: linear-gradient(to right, transparent, #000 28px, #000 calc(100% - 28px), transparent); }
   .src-list::-webkit-scrollbar { display: none; }
   .src-list button { flex: none; }
   .dir-row { grid-template-columns: 1fr; gap: 2px; }
