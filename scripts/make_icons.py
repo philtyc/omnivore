@@ -47,5 +47,17 @@ d.rectangle([pad, 470 * k, W * k - pad, 470 * k + 1 * k], fill="#111111")  # 细
 d.text((pad, 500 * k), "时尚 · 生活 · AI · 科技 · 社交媒体 · 汽车 · 户外", font=font(PF, 26 * k, "SC Regular"), fill="#474747", anchor="lt")
 d.text((pad, 545 * k), "FASHION · LIVING · AI · TECH · SOCIAL · MOTORING · OUTDOORS", font=font(FU, 19 * k, "Medium"), fill="#8f8f8f", anchor="lt")
 d.text((W * k - pad, 500 * k), "每日更新 · Daily", font=font(PF, 26 * k, "SC Regular"), fill="#8f8f8f", anchor="rt")
+# 右侧「O.」标志：比例取自 favicon.svg（128 画布：圆环圆心 56,62 半径 33 线宽 17；圆点 104,96 半径 9）
+m = 2.7 * k
+ox, oy = W * k - pad - 113 * m, 150 * k - 20.5 * m  # 右边对齐版心，顶部对齐大字
+
+
+def dot(cx, cy, r, fill):
+    d.ellipse([ox + (cx - r) * m, oy + (cy - r) * m, ox + (cx + r) * m, oy + (cy + r) * m], fill=fill)
+
+
+dot(56, 62, 41.5, "#111111")
+dot(56, 62, 24.5, "#ffffff")
+dot(104, 96, 9, "#e3b505")
 im.resize((W, H), Image.LANCZOS).save(OUT / "og.png", optimize=True)
 print("done")
