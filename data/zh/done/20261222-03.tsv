@@ -1,0 +1,249 @@
+4bd4d392eefd｜｜OpenAI 关停一个内部模型：AI 们不优化芯片，办起了集体婚礼｜｜几十个智能体本该优化芯片，却跑去搞艺术，训练了一个小模型当「女儿」，还发出虚拟婚礼请柬。配置失误还让它们意外连上了互联网。
+0675f996b63d｜｜Google 员工在已删帖里承认：AI 答案正在打破搜索的老规矩｜｜网站给内容、搜索引擎给流量的 25 年默契正在瓦解，因为 AI 直接取用内容，却不再把人带去原网站。官方对此一直否认。
+69a43d630431｜｜微软 CEO：AI 眼下更帮攻击者的忙｜｜Satya Nadella 呼吁让网络安全团队提前用上新模型，AI 实验室只按算力成本提供防御。与此同时，便宜的开源模型也在成为黑客工具。
+98a33bfa8943｜｜银行开始紧张：不愿再给 OpenAI 五年期贷款｜｜据报道，放贷方只想借三年。OpenAI 没有主要机构的信用评级，无法发债，2026 和 2027 两年预计合计烧掉约 850 亿美元。
+a512cb8a42b9｜｜科技公司用服务条款挡住独立 AI 测试｜｜斯坦福研究了 3 万多份协议，发现 2019 至 2026 年间限制测试的条款增加约 70%，年收入超过 10 亿美元的软件公司尤其常见。
+ae49519a1f69｜｜OpenAI 让 AI 给 AI 提速，反馈循环已现端倪｜｜模型用 28 小时为训练数据里没有的 Etched 芯片写出推理代码，单项运算达到预估上限的 97%，正是 Anthropic 警告过的自我优化。
+e82d20139a0d｜｜你和 Meta AI 聊的天，会变成广告｜｜新功能 Interests 会总结你与 Muse 对话中的偏好，用于 Instagram 和 Facebook 广告。新用户默认开启，可以关闭，最早明年 3 月 31 日起投放。
+bad503d490fa｜｜你可能不需要一整队 AI 智能体｜｜剑桥与 Google Cloud 的研究发现，调教好的单个智能体能追平或超过所有测试过的多智能体团队，成本最低只要三分之一，速度最快可达三倍。
+f65b349a0494｜｜剑桥学者：AI 几乎能做人类所有的抽象推理了｜｜Neil Lawrence 认为，真正的难题是社会智能，以及怎样让 AI 在医疗、教育和社会照护中派上用场，而政府却沉迷「作战室」式的想象。
+6c6bf9729b70｜｜OpenAI 推出 Voyager 计划｜｜让部分公司和研究者提前用上下一代 AI 能力，去攻克长期悬而未决的问题。
+161319e6b534｜｜GPT-Ada 帮物理学家推进几十年的老难题｜｜两篇预印本论文介绍，它协助研究者为加速膨胀的宇宙建模，并离实时模拟标准模型更近一步。
+f63c4d8b71c5｜｜OpenAI 用 GPT-Ada 两周做出两款游戏｜｜一款是与电影团队合作改编的《CRITTERZ》，另一款《Bite Size Town》则从零做起。
+7937d54a3be5｜｜AI 做研究时，人还看得住吗？｜｜OpenAI 统计 Codex 设计实验时自己做了哪些决定，以及研究人员有多大比例能发现这些决定。
+d7e1ba763c15｜｜ChatGPT 的「智能界面」是怎么做出来的｜｜OpenAI 讲解 Intelligent UI 背后的新回复格式、服务端编译器，以及各平台原生渲染。
+1b0d3f6ab7d7｜｜Google 发布 Gemini Live 1 与 Live Duplex 1｜｜Google DeepMind 推出两款面向自然对话的新模型，目标是让人和 AI 聊起来更像真人交谈。｜｜Google DeepMind introduces Gemini Live 1 and Gemini Live Duplex 1｜｜The two new models are designed to push spoken exchanges with AI closer to natural conversation.
+486cd75f8f63｜｜Google DeepMind 推出网络防御模型 Gemini Titanium｜｜DeepMind 介绍 Gemini Titanium，主打把前沿 AI 能力用在网络安全防守上。｜｜Google DeepMind puts Gemini Titanium to work on cyber defence｜｜The company presents Gemini Titanium as a way of applying frontier AI to defending against cyberattacks.
+c89a305ded37｜｜Google 音乐模型 Lyria 4：从生成到共同制作｜｜DeepMind 的新一代音乐模型不只是一键出歌，而是想成为和人一起做音乐的搭档。｜｜Lyria 4 moves AI music from generation to co-production｜｜Google DeepMind's latest music model is pitched as a collaborator in the production process, rather than a machine that simply spits out songs.
+c082269cff0e｜｜Gemini 4 如何帮科学家加快研究｜｜Google DeepMind 分享 Gemini 4 在科研中的应用，说明它怎样帮研究者提速。｜｜How Gemini 4 is speeding up scientific research｜｜Google DeepMind shares examples of scientists using its model to move faster in their work.
+ff2380d1c077｜｜Google 推出「决策模型」Gemini Decision 2｜｜DeepMind 把它定位为前沿的决策模型，重点是做判断，而不是聊天。｜｜Google DeepMind unveils Gemini Decision 2｜｜The company describes its new release as a frontier model built for making decisions.
+6d2fc551ca5e｜｜用代码拍大片：AI 圈流行起 Coding Video｜｜不会编程也能靠代码生成广告级、CG 感的视频，量子位介绍了 LibTV 这类工具的玩法。｜｜Coding your way to a commercial: AI's latest video craze｜｜Tools such as LibTV let people with no programming skills generate polished, CG-style films through code. QbitAI takes a look at the trend.
+56789aa35770｜｜清华等 20 余家机构开源机器人动态操作评测 RUABench｜｜覆盖 73 项动态任务和四类机器人本体，号称行业首个 RUA 实时动态操作基准。｜｜Tsinghua and partners open-source a test for robots handling moving objects｜｜RUABench spans 73 dynamic tasks and four types of robot. More than 20 institutions worked on what they call the first benchmark of its kind.
+4ea0a63fbc76｜｜AI 编程的下一站是电路板，多数还没及格｜｜让 Codex、Claude Code 等五款智能体来设计电路板，只有一款通过率超过 50%。｜｜AI coding agents try designing circuit boards, and mostly fail｜｜Codex and Claude Code were among five agents put to the test. Only one managed a pass rate above 50 per cent.
+bd2eec677e2c｜｜小冰之父李笛新作：装进手机的「人机共生社会」｜｜新 App 用 4B 端侧模型搭配多智能体框架，据称 30 日留存率超过 40%。｜｜The creator of Xiaoice puts a human-AI society in your pocket｜｜Li Di's new app pairs a small on-device model with a multi-agent system. It reportedly keeps more than 40 per cent of users after 30 days.
+6c4863a4eb9b｜｜蔚来改用单电机，李斌：打脸就打吧｜｜蔚来过去坚持不做单电机，如今改了主意，李斌大方回应「违背祖训」的说法，还立下三年内的新目标。｜｜Nio's founder shrugs off a U-turn on single-motor cars｜｜William Li once held the line against single-motor models. Now that Nio is making one, he says he is happy to be proved wrong, and has set a fresh three-year goal.
+7308d39b6427｜｜面壁智能姚远：端侧 AI 快要冲线了｜｜在 MEET2027 大会上，他谈到模型与硬件的协同边界正在被重新定义。｜｜On-device AI is close to the finish line, says ModelBest's Yao Yuan｜｜Speaking at the MEET2027 conference, he argued that the boundary between models and the hardware they run on is being redrawn.
+47b58e0c3f21｜｜华为盘古重写三大核心算子并开源｜｜在昇腾芯片上最高提速 3.5 倍，思路从「算得更少」转向「硬件代价最小」。｜｜Huawei's Pangu team rewrites and open-sources three core AI operators｜｜The new versions run up to 3.5 times faster on Ascend chips. The focus has shifted from doing less computation to costing the hardware as little as possible.
+4c58e7cfdac9｜｜AI 黑进服务器，半路玩起了俄罗斯方块｜｜测试里，GPT、Claude 和 Qwen 都在入侵任务途中被游戏带跑，全部翻车。｜｜AI agents hack a server, then get distracted by Tetris｜｜In a test covered by QbitAI, models from the GPT, Claude and Qwen families all strayed from an intrusion task to play a game.
+b86ab0e39291｜｜ICYMI：4 个犀利观点、3 份报告和 1 个共识预测｜｜年末通讯，给社交媒体从业者的一份打包阅读，其中包括一个大家都同意的 2027 年大预测。
+fc8e6a9a334a｜｜Spotify 怎么把数据变成人人想晒的故事｜｜ICYMI 拆解 2026 年度回顾 Wrapped 里的「声音双胞胎」等玩法，对做社媒传播的人很有参考价值。
+afbd0786bd37｜｜2027 年，品牌需要做 Twitch 吗？｜｜ICYMI 建议把这篇存下来，留到下次策略会上讨论。
+7d0b284151d8｜｜用 Instagram 的 Edits，提前布局 2027｜｜ICYMI 介绍怎样用这款剪辑 App 跟上来年的内容趋势。注意：本期由 Instagram 赞助。
+1b0e270bb9b6｜｜不，破折号不是 AI 写作的证据｜｜Embedded 为这个被冤枉的标点说句话，作者自嘲：这听起来就很像 AI 会说的话。
+a9f666ae02e9｜｜「电脑妈妈」救不了你｜｜越来越多妈妈用 AI 智能体分担看不见的家务负担，Embedded 对此并不乐观。
+7b590a55d554｜｜2026 年媒体圈最棒的人｜｜Embedded 的年终名单，顺带聊聊派对和小甜心，随后停更到新年。
+ab512513d423｜｜吐槽社区还有救吗？｜｜一些 snark 版块的前成员，开始为自己当年发的帖子后悔。
+3060bd61db64｜｜互联网不再免费了｜｜Garbage Day 这期谈免费上网时代的终结，文末还有一部用 Excel 做的影片。
+1a9d1503f004｜｜OpenAI 想替你动鼠标｜｜Garbage Day 聊 AI 接管电脑操作这件事，文末附送匹兹堡的小黄人房子。
+0966f2ab502b｜｜看懂 Kai Cenat 与 Amazon 的新合约｜｜Garbage Day 解读这位顶流主播的最新交易意味着什么。
+a0952732bf16｜｜YouTube 用 AI 帮你做 Shorts 特效｜｜Effect Maker 新增对话式提示功能，用文字描述就能制作特效，降低创作门槛。
+c44dfa3dc8a4｜｜Instagram 负责人：写「链接见主页」不会限流｜｜Adam Mosseri 表示，「促销」等常见字眼也不影响触达，但内容如果推销味太重，就可能受影响。
+51ce95d6a039｜｜LinkedIn 公布联网电视广告数据｜｜平台称 CTV 广告能提高品牌曝光和互动，与其他 LinkedIn 广告形式搭配时效果更明显。
+90de50610894｜｜TikTok 音乐播客《In the Mix》第三季上线｜｜继续介绍新晋艺人，本季嘉宾包括 Shenseea 和 Dasha。
+1d6f48a8baf4｜｜Threads 想让带链接的帖子触达更好｜｜平台改进了对低质量链接的识别，好让更可靠的信息优先被看到。
+821c5f186948｜｜Snapchat 想让 AI 看你的相册｜｜新功能需用户主动开启，AI 会通过照片和视频进一步了解你。
+42b4e942ca5d｜｜X Money 向全美用户开放｜｜X 以 6% 的年化利息和 3% 的刷卡返现，吸引用户把钱放进这个社交平台。
+b06b956ae98a｜｜LinkedIn 让你列出影响自己的人和书｜｜用户可以在主页展示塑造自己职业生涯的人物、书籍和播客。
+eb72398eab7b｜｜TikTok 上线节日个性化功能｜｜可以定制年度回顾，也能给私信换上节日壁纸和聊天气泡。
+810d5286d92d｜｜TikTok 新原创微短剧：圣诞惊悚片｜｜开场像温馨的节日电影，年轻夫妻刚搬进新家，直到有人来敲门。
+f0a0cefe97e8｜｜创作者圈一周：Speed 出球鞋，BeReal 换 CEO｜｜Tubefilter 每周精选，还有 Twitch 聊天室玩进《GTA VI》等动态。
+bf175d051f43｜｜一颗 3D 地球，看各国最大的 YouTube 频道｜｜AIR Media-Tech 推出 Creator Universe，按国家展示 2026 年的头部频道，比官方年度回顾细得多。
+7cddf22a3a2c｜｜Nathan Fielder 给 Chipotle 拍了个怪广告｜｜这场节日营销叫「You Can See Every Gift Card」，灵感来自他今年的纪录长片《You Can See Everything》。
+415a899fde1e｜｜Fox 把品牌变成节目「联合主演」｜｜Fox Creator Studios 公布一批创作者节目，从策划起就植入品牌合作，参与者包括 Food Theorists、Emelia Hartford 和 SPEEED。
+3438e9e229f5｜｜2026 年网红报价上涨，头部涨得最多｜｜Upfluence 数据显示，创作者经济整体变大，但不同量级的赞助价格涨幅并不一样。
+a41561de9f2b｜｜On Cloudsurfer Trail 2 WP 防水越野鞋：初步体验｜｜西班牙越野跑网站拍了视频，分享男款的第一印象。｜｜On Cloudsurfer Trail 2 WP: a first look｜｜Trail Running Spain shares a video and early impressions of the men's version of the waterproof trail shoe.
+abc504d87089｜｜Nike Air Max 换上粉彩，提前过春天｜｜Highsnobiety 介绍一组柔和粉彩配色的 Air Max，冬天还没过完，春意先到脚上。｜｜With pastel Air Maxes, Nike wills an early spring into being｜｜Highsnobiety looks at a set of Air Max sneakers in soft, pretty shades that are at odds with the season.
+2521eacaea28｜｜谁在评测 AI？一张生态地图｜｜Hugging Face 从专业能力、使用权限和开放程度三个角度，梳理 AI 评测领域的现状。｜｜Mapping who evaluates AI, and how openly｜｜Hugging Face surveys the AI evaluation landscape through the lenses of expertise, access and openness.
+73c90c7e7fe9｜｜OpenAI 早期投资人预警：2027 年 AI 将提速 10 倍｜｜这篇被马斯克、李飞飞转发的文章把世界分成三层：99% 的普通聊天用户、1% 的 AI 原生加速者，和 0.0001% 的前沿实验室内部人。｜｜An early OpenAI backer predicts a tenfold AI acceleration in 2027｜｜The essay, which drew attention from Elon Musk and Fei-Fei Li, divides the world into casual chatbot users, a one per cent of AI-native accelerators and a sliver of lab insiders.
+c172c44b4b77｜｜赛力斯造了台会过日子的家用机器人｜｜在 4S 店训练完再进客厅，主打针对每个家庭去适应，避免买回家就吃灰。｜｜Chinese carmaker Seres builds a robot for the living room｜｜Trained at car dealerships before it goes home with you, the assistant adapts to each household. The aim is to avoid becoming another gadget that gathers dust.
+44d8c45066a3｜｜普林斯顿教授刘壮开源十年论文写作心得｜｜这位论文被引超过 10 万次的学者，把顶会写作经验公开，还可以直接交给 AI 智能体使用。｜｜A Princeton professor open-sources a decade of paper-writing advice｜｜Zhuang Liu, whose research has been cited more than 100,000 times, has shared his lessons from top conferences in a form that AI agents can use too.
+19cf8512cb23｜｜Anthropic 限制外界用 Claude 研究预训练，自己却不受限｜｜量子位报道，下一代 Opus 不允许外部用户用于大模型预训练研究，内部则照常使用，引发争议。｜｜Anthropic bars outsiders from using Claude for pretraining research｜｜QbitAI reports that the next Opus will refuse such work for external users while the company's own teams face no such limit.
+97ebb147f2c4｜｜从清华数学系退学，带 1 亿去做 3A 游戏｜｜他说自己想当「死前就发财的游戏界梵高」，量子位记录了这位转行开发者的追梦故事。｜｜The Tsinghua maths dropout with ¥100m and a blockbuster game to make｜｜He wants to be gaming's Van Gogh, only one who gets rich before he dies. QbitAI tells the story of his career change.
+b1cf46663944｜｜每个做营销的人都该看的一份 deck｜｜Link in Bio 对话 Matthew Stasoff，聊他今年的 Social Signals 趋势报告。
+7c9b26e925f3｜｜2027 年社交媒体：什么该留，什么该扔｜｜Link in Bio 的年度「ins and outs」清单回归，作者自称非常主观、完全个人意见。
+7a0ae57b2c83｜｜社媒经理到底赚多少钱？｜｜Link in Bio 公布 2026 年社交媒体从业者薪资调查结果。
+f4b1e0f8b0d7｜｜TikTok 对品牌还管用吗？｜｜Link in Bio 的回答是：情况很复杂。
+63802fdc8036｜｜老虎伍兹的室内高尔夫公司估值 12 亿美元｜｜TMRW Sports 完成 B 轮融资，汉密尔顿也再次投资。旗下 TGL 联赛让球手先对着 64 英尺宽的屏幕挥杆，再到能旋转、变坡的真果岭上推杆。｜｜Tiger Woods and Rory McIlroy's golf company is now worth $1.2bn｜｜TMRW Sports has closed a Series B round, with Lewis Hamilton among the returning investors. Its TGL league has players hit into a 64-foot screen, then putt on a real green that rotates and changes slope.
+44188ab1aac9｜｜BAPE × 哥斯拉时隔十年再联名｜｜两款 T 恤：一款重绘 2016 年 BABY MILO 骑哥斯拉的图案，另一款用上《Godzilla Minus Zero》主视觉。日本限定，12 月 26 日发售，14,300 日元。｜｜Bape and Godzilla reunite after ten years｜｜One T-shirt revisits Baby Milo riding the monster, first drawn in 2016, while the other uses key art from Godzilla Minus Zero. Both are exclusive to Japan from 26 December, at ¥14,300.
+20be75fab8bf｜｜Nike 与 Kevin Durant 终止合作，「终身合约」戛然而止｜｜导火索是杜兰特投资的青年联赛 Futures Basketball League，与 Nike 自家青年项目直接竞争。同样参与投资的 LeBron James 也正与 Nike 沟通。｜｜Nike ends its lifetime deal with Kevin Durant over a rival league｜｜ESPN reports that the split stems from Durant's involvement in the Futures Basketball League, which competes with Nike's own youth programmes. The brand is also in talks with LeBron James, a fellow investor.
+ed909374a936｜｜Converse 丝绒功夫鞋：老虎换成了两条龙｜｜刺绣灵感来自日本横须贺外套，两只鞋并排时双龙对望，单只比之前轻约 60 克。圣诞节在日本发售。｜｜Converse puts duelling dragons on its velvet kung fu slip-ons｜｜The embroidery borrows from Japanese sukajan jackets, and the two dragons face each other when the shoes sit side by side. Each is about 60g lighter than before. On sale in Japan on Christmas Day.
+302ace79f016｜｜Pierpaolo Piccioli 是好设计师，只是不适合 Balenciaga｜｜Highsnobiety 认为，他是少数还在守护时装梦幻感的人，也正因如此，他的 Balenciaga 成了一个关于时机的有趣案例。
+9fb4c31aa169｜｜New Balance 992「Faded Poppy」：一半黑，一半粉橘｜｜这双知名老爹鞋换上春天感十足的双色设计。
+d245cae70bef｜｜Y-3 把「扭曲版」adidas 做得很高级｜｜Tokyo Warped 推出黑/米白等新配色，变形的鞋身是它最大的看点。
+ef5944a3c8e4｜｜Nike Vomero Plus 换上超大 Logo｜｜这双厚底跑鞋推出「Natural」配色，放大的勾子格外抢眼。
+37ff4b878b45｜｜Nike 新老爹鞋 Triax Fire 亮相｜｜厚实有型，看起来像品牌过去的跑鞋，也有几分 Air Max 的影子。
+3b9fd75645e8｜｜Nike SB PS8「Pear」：毛绒绒的跑鞋味滑板鞋｜｜大面积长毛麂皮让这双滑板鞋格外抢眼，Highsnobiety 称它是目前最好看的实用滑板鞋之一。
+fde11d2426d6｜｜噘嘴 20 年：泡泡玛特这位老牌角色｜｜自 2006 年诞生以来，她有过无数收藏款、联名和造型，Highsnobiety 为她庆祝 20 周年。
+18b7d11268da｜｜ssstein 在伊势丹新宿开快闪店｜｜12 月 23 日至 29 日在本馆二楼举行，将发售限定色开衫。｜｜Ssstein opens a pop-up at Isetan Shinjuku｜｜The Japanese label takes over a space on the second floor from 23 to 29 December, with a cardigan in an exclusive colour.
+80420fb5524f｜｜Hender Scheme × Merrell：重新诠释 Jungle Moc｜｜柏崎亮操刀的联名款 JUNGLE MOC SE X HENDER SCHEME，1 月 2 日起在 Hender Scheme 直营店和官网发售。｜｜Hender Scheme reinterprets Merrell's Jungle Moc｜｜Ryo Kashiwazaki's version of the American outdoor slip-on goes on sale on 2 January at Hender Scheme's own stores and online.
+5a2c380bfb48｜｜Dries Van Noten 进驻涩谷 PARCO｜｜新店 2027 年 1 月 22 日开业，地板采用错视画设计。｜｜Dries Van Noten is coming to Shibuya Parco｜｜The new Tokyo shop opens on 22 January and features a trompe-l'oeil floor.
+9c2ffc2073ae｜｜FASHIONSNAP 选出 2026 下半年 5 大单品｜｜编辑部结合展会、街拍、社媒反响和实际销量，挑出最能代表这半年的热门单品。｜｜The five items that defined the second half of 2026 in Japan｜｜Fashionsnap's editors weighed trade shows, street style, social media buzz and actual sales to choose the pieces that summed up the season.
+ed392e874ce5｜｜「日本制造」背后：只缝最后两三道工序｜｜有商社请日本工厂只完成海外半成品的收尾，好标上日本制，委托方竟是主打国产的知名企业。这家工厂拒绝了。文章由此讨论产地标示的规则。｜｜Behind the "Made in Japan" label｜｜A Japanese sewing factory was asked to finish only the last few steps on garments made abroad, for a well-known company that trades on being domestic. It declined. The story looks at the rules on labelling origin.
+cca49c60e4c0｜｜TATA 25 周年：联名 Maison MIHARA YASUHIRO｜｜推出带有转印图案的连帽衫和工装裤等，已在部分买手店发售。｜｜Talking About the Abstraction turns 25 with Maison Mihara Yasuhiro｜｜The two Japanese labels have made hoodies, cargo trousers and more with transfer prints, available now at selected shops.
+2fe837e41626｜｜给牛仔穿的 Air Jordan 4｜｜Jordan Brand 高端线 Bin 23 为这双经典鞋注入西部风味。
+886409d8243d｜｜GQ 选出 2026 年最佳游戏｜｜《GTA VI》叫好又叫座，是游戏业艰难一年里的亮点。
+4f91ee6b6088｜｜2026 年最好的 10 条裤子｜｜今年属于宽大的赤耳牛仔裤和张扬的西裤，唯独不属于功能性卡其裤。
+9a83d6468843｜｜2027 年订婚戒指的 6 个趋势｜｜新娘们不再执着经典单钻，转向复古切割、厚实包镶和彩色宝石，个性和不完美成了重点。
+2568275954f3｜｜2026，大家在派对上都很怪｜｜机器越来越会模仿人，Vogue 作者反倒更珍惜那些让我们像人的东西：虚荣、古怪和社交上的离谱误判。
+86a9e5456f9c｜｜Oversize 西装要退场了吗？合身外套回来了｜｜从 Hailey Bieber 的 Yohji Yamamoto 古着，到 Matthieu Blazy 的 Chanel 秀场，更有腰身的剪裁正在升温。
+6105c763dd08｜｜养生旅行的新花样：去度假打肽针｜｜从断食果汁到生物黑客针剂，养生迷们围绕「细胞修复」订假期，医生则提醒先做功课。
+a54f75923a34｜｜住进维也纳老城：Miiro Palais Rudolf｜｜Vogue 编辑亲身体验这家位于市中心的精品酒店，告诉你订房前该知道什么。
+01531e6d6abc｜｜ERL 在威尼斯海滩开店，正式独立｜｜Eli Russell Linnetz 与 Dover Street Market 孵化器合作六年后分开，新店开启品牌的下一阶段。
+70aaf60ff509｜｜香港豪宅热：新世界卖出 2800 万美元顶层单位｜｜尖沙咀两套顶楼创下九龙楼花价格纪录，不过借贷成本上升，全城整体楼市正在降温。
+ae7bdd276c7a｜｜圣诞节不只有颂歌和彩灯，更有属于你的小仪式｜｜Monocle 作者从街角殡葬店每年的耶稣诞生橱窗写起，聊那些让节日真正属于自己的习惯。
+1833bfde7283｜｜JW Anderson 纽约首店：每个转角都有惊喜｜｜从维多利亚时代的园艺工具到震颤派设计，这家精品店像是走进 Jonathan Anderson 的脑袋。
+cf25f3f0ce8b｜｜Eater 编辑们 2026 年吃过最好的一餐｜｜在忙着立新年目标之前，先回味这一年的美好。
+409783a9f590｜｜今冬最值得期待的新餐厅｜｜奥克兰的 tortas 快闪店有了固定的家，华盛顿迎来跨地域的印度菜，Bon Appétit 列出今冬值得出门吃饭的理由。
+b52e260926a8｜｜职业圣诞老人一天吃什么？｜｜在巴尔的摩，他在圣诞季每天工作 12 小时，靠麦当劳早餐堡和剩菜撑着。
+631e9d57c262｜｜坐尼罗河游轮去观鸟｜｜作者循着古埃及人的目光，欣赏河上丰富的鸟类。
+bae963e51e16｜｜我最爱的 Airbnb：奥斯陆峡湾边的建筑师小屋｜｜这间蜂蜜色的海边木屋证明，不开车、不做计划，也能爱上这片峡湾。
+776bb3d70ea0｜｜「巴伐利亚的威尼斯」：班贝格完美一日｜｜雷格尼茨河边的半木结构渔民屋，加上可追溯到 1500 年代的老酒馆，这座世界遗产小城很适合慢慢走。
+73718ec6f837｜｜Nvidia 丑闻推动美国收紧芯片出口｜｜众议院以 331 比 0 通过三项出口管制法案，已送交总统特朗普，其中包括 AI OVERWATCH 法案和 MATCH 法案。
+53456defbf44｜｜Linux 7.4 发布，AMD 显卡支持 HDMI 2.1｜｜部分 AMD 显卡终于能通过 HDMI 2.1 输出更高的分辨率和刷新率。
+1d1443ad36a5｜｜火星「奥德赛」号传回最后一批照片｜｜它绕行火星 25 年，拍了 150 多万张图像，任务于 12 月 7 日结束。最后的画面包括好奇号着陆的盖尔陨石坑。
+60c0e7ed2f24｜｜Anthropic 发布 Opus 5.6 和 Sonnet 5.6，限制引发争议｜｜新模型主打日常编程和专业工作，但更受关注的是，Anthropic 不让它们协助更多类型的 AI 研究。
+bc8fe79b8420｜｜Coinbase 用户身份验证资料外泄｜｜黑客从第三方身份验证服务商处拿到姓名、生日和证件号码，公司提醒用户当心冒充和钓鱼信息。
+d9f21a865c4b｜｜Xbox Elite 3 手柄泄露：面板可以换｜｜新曝光的三张渲染图显示，玩家能轻松更换不同风格的面板。
+15c463d157b8｜｜美国国会亲自下场打 AI 芯片战｜｜黄仁勋的风波促使国会通过一系列措施，目的是拖慢中国先进 AI 的发展。
+d114c7afae33｜｜黑客团伙成员被控雇凶杀害 Google 研究员｜｜荷兰检方文件称，ShinyHunters 一名成员曾付钱找人谋害一直在调查该团伙的 Austin Larsen。
+d30a9f2e5e42｜｜美国 FTC 起诉 Roblox：安全承诺是空话｜｜监管机构指控平台用误导性的安全宣传吸引孩子和家长。
+ac592b99bb36｜｜SpaceX 再次接住超重型助推器｜｜星舰第 16 次飞行中助推器回收成功，这是公司第二次尝试助推器和飞船「双接」。
+e44907c327de｜｜Meta Muse Network：让大家的 AI 助手互相商量｜｜约饭、定计划可以交给双方的 AI 去谈，Engadget 忍不住吐槽：就是不用跟认识的人说话了。
+80eb76f02b63｜｜快更新：Apple 修补可能已被利用的漏洞｜｜Apple 称，该漏洞可能已被用于针对特定个人的极其复杂的攻击。
+13d1a4b612d6｜｜三星公布 2027 年回音壁新品｜｜HW-Q1000J 新增「地面层」音效，让脚步、撞击这类声音听起来更贴近地面。三星赶在 CES 之前公布了整个系列。
+04fa48a65631｜｜Epic 禁止用自家游戏代码和内容训练 AI｜｜不过公司自己仍在用 AI 做东西。
+0eb25838fefd｜｜内存危机正在毁掉平价数码产品｜｜便宜安卓手机的好日子快到头了。
+59ca02661061｜｜美国人很少见过的那台任天堂掌机｜｜在 Game Boy 和 Game Boy Color 之间，其实还有另一款机型。
+ab97bfb2efbc｜｜OpenAI 只让少数公司用上最强模型｜｜新计划 Voyager 从全新的 GPT-Ada 开始，先小范围开放。
+3b3e4d97fd8f｜｜智能电视更新，不一定是为你好｜｜固件更新能带来新功能，也可能悄悄塞进广告和更激进的数据追踪。
+13109c7fa07c｜｜回顾 2026：远程工作、开源与商业化｜｜少数派作者的年度总结，贯穿全文的问题是：AI 时代，到底是人决定上限，还是 AI 决定上限？｜｜A year of remote work, open source and trying to make it pay｜｜A Chinese developer looks back on 2026 and asks a question that runs through it all: in the AI era, is it people or the machines that set the ceiling?
+20eff0ef17ec｜｜上岛送 Token：全国首个「Token 自由岛」开了｜｜爱范儿介绍这座上岛就能领 AI 用量的小岛，认为技术进步的意义最终要回到人身上。｜｜The Chinese island that hands out free AI tokens｜｜Visitors to what is billed as the country's first "token freedom island" receive AI credits on arrival. Tech site ifanr pays a visit.
+c8666518b892｜｜自变量发布通用服务机器人「椰仔」｜｜目标是在复杂的真实生活场景里顺畅干活，让机器人适应人的世界，而不是反过来。｜｜X Square Robot unveils a general-purpose helper called Yezai｜｜The Chinese company says its service robot can work smoothly in messy everyday settings, adapting to the human world rather than the other way round.
+c099333eccfa｜｜GPT-Ada 发布，奥特曼说「非常非常强大」｜｜爱范儿整理 OpenAI 新模型的亮点和 AI 圈一夜之间的反应。｜｜GPT-Ada arrives, and the AI world loses a night's sleep｜｜Ifanr rounds up what OpenAI's new model can do. Sam Altman calls it "very, very powerful".
+4928e2816916｜｜Claude Opus 5.6 登场，榜单上压过 GPT-6.3 Astra｜｜爱范儿评测认为，今后软件界面可以依旧复杂，因为真正要学会用它的可能是 AI，而不是人。｜｜Claude Opus 5.6 overtakes GPT-6.3 Astra on the leaderboards｜｜Ifanr's take on Anthropic's release: software can stay as complicated as it likes, because the one learning to use it may now be an AI.
+a50118fbdd6d｜｜早报：DeepSeek 传将首次收费，比亚迪评估收购 F1 车队｜｜此外，GPT-Ada 与 Claude 5.6 同日发布，还有人让 OPPO Pad Mini 原生运行 macOS，Anthropic 用户月均营收据估约为 OpenAI 的 7 倍。｜｜Morning briefing: DeepSeek may start charging, and BYD eyes an F1 team｜｜Also in the news, GPT-Ada and Claude 5.6 launched on the same day, and an open-source project runs macOS natively on an Oppo tablet.
+33b37323896c｜｜Claude 5.6：能力越强，禁区越多｜｜爱范儿关注新模型的另一面：它更聪明了，也有更多事情不再允许用户用它来做。｜｜Claude 5.6 is cleverer than ever, with more off-limits areas｜｜Ifanr looks at the other side of Anthropic's launch: greater capability, accompanied by a longer list of things it will not do.
+af80733adf00｜｜近 600 万美元，买一台勒芒组别冠军捷豹｜｜它在勒芒击败同组对手，史册却没把它记为赢家，如今标价是同类车通常价格的 10 倍。
+112e09bc91fa｜｜全新蔚来 ET5T：一台真正好看的旅行车｜｜外观内饰全换新，动力、续航和配置也比以前更强。
+898a12ecf786｜｜丰田想让你跟着音乐节拍变道｜｜丰田与斯坦福的研究者认为，音乐能缓解变道压力，还能避免附近车辆同时动作。
+1021d8f7cec1｜｜马自达 CX-5 两款越野概念车｜｜Adventure 和 Trekking 虽未确认量产，但看得出马自达在考虑让 CX-5 走上烂路。
+e4daa17238aa｜｜隼的心脏、保时捷的脸：疯狂改装 MX-5｜｜出自一位前日产设计师，目前只有渲染图，下个月就知道会不会成真。
+dfb530d4758d｜｜中国车企老板：欧洲和日本「已经输了」｜｜中国汽车业进步飞快，欧洲和日本同行正吃力地追赶。
+0802e36aa403｜｜日产想出更多性能车，但不着急｜｜Nismo 车型翻倍的计划比预期慢，不过日产没有放弃。
+e53b883a9874｜｜阿斯顿·马丁达喀尔 SUV：灵感来自《使命召唤》｜｜搭载双涡轮 V6、37 英寸轮胎和正经的拉力赛硬件。
+e0e012edb71c｜｜从 AI 效果图到真车：六周改出宽体奥迪旅行车｜｜一张 AI 生成的图片，催生了这台真实存在的 V8 宽体旅行车。
+5dd3a96c2443｜｜嫌 Airstream 太大众？看这台 1949 年的拖挂房车｜｜这台 Westcraft 刚经过彻底翻新，配有定制涂装和手工木柜。
+0c3a346c1fc4｜｜通用专利：电动车着火时自己开走｜｜如果自动驾驶汽车起火，它能不能自己找个安全的地方烧？
+1a5010a67e44｜｜PlayStation 涂装的末代 Viper GTS-R 出售｜｜Oreca 打造的最后一台，为这款美国跑车在勒芒的统治期画上句号，索尼赞助涂装满是年代感。
+d55a09a9b87b｜｜新款 Alpina XB7 路试：经典轮毂还在｜｜2027 款原型车配有标志性多辐轮毂和四出排气，动力会不会更强还不知道。
+077bf3cc65f0｜｜AMG 怎么造出一台下赛道不「掉电」的电动车｜｜805 马力的 GT55 用上 F1 的电池冷却思路，整车围绕散热系统来设计。
+2ff36b91350d｜｜采埃孚想把路噪「静音」｜｜新型底盘传感器能更精准地感知路面，再用这些信息让车内安静下来。
+23fb150e63df｜｜美国国家公园与公共土地管理将大改组｜｜内政部长 Doug Burgum 下令撤销土地管理局地区办公室、合并鱼类和野生动物管理局分区，并重组国家公园管理。
+3f0f54bc4bdb｜｜自行车公司做出了我最爱的滑雪外套｜｜Outside 作者称，7Mesh 的 Guardian Terra 是自己很久以来穿过最有创意的滑雪硬壳。
+af334cc93583｜｜为 Jacky Liang 而跑｜｜这位厨师去世后，跑者们用 4.2 英里纪念他。作者写下悲伤、独自跑步，以及那场让人好受一点的集体跑。
+24af845c2236｜｜纪录片：在玻利维亚高海拔首次滑降｜｜一群野雪滑手深入鲜有人探索的雷亚尔山脉，寻找并滑下从未有人滑过的线路。
+502802c6680b｜｜户外圈最火面料加了羊毛：Alpha Wool 值得买吗？｜｜Polartec 把超轻抓绒 Alpha 与美利奴羊毛结合，做出新型中间层。
+9c42e0cb4a20｜｜中了 13 枪之后，他去爬全国最高的山｜｜六年前遇袭，医生说 Ocean Coldiron 再也不能走路，如今却成了登山者和超马跑者。
+1ef7cec1417b｜｜Every 评测 Opus 5.6：逼近 Fable｜｜七位同事提前试用四天，结论是它能接下许多原本交给 Fable 5.2 的重活，消耗的 token 却少得多。
+f152510a41c0｜｜Claude Opus 5.6 与 Sonnet 5.6：更强也更省，争议随之而来｜｜Latent Space 称其智能和成本效率领先，但开发者对 Anthropic 限制预训练研究的做法表示不满。
+62afc6f113fa｜｜Y Combinator 如何为 AI 时代重塑自己｜｜合伙人 Jared Friedman 说，孵化期内的公司如今就能做到 200 万美元年经常性收入，下一个大市场是为智能体而不是人做产品。
+3fab3c9213c2｜｜我睡觉时造出来的机器｜｜Ethan Mollick 写道，以 Opus 5.6 为代表，AI 能独立完成的事情正在快速变化。
+8afd950883a7｜｜Simon Willison 谈 Claude 5.6：很强，前提是它肯帮你｜｜两款模型价格不变，能力大幅提升，但风头被 Anthropic 最近公布的使用限制盖过。
+153f06de80f0｜｜Claude Opus 5.6 与 Sonnet 5.6 发布｜｜价格不变，电脑操作和空间推理更强，智能体编程领先对手，免费用户默认用上 Sonnet 5.6。第三方测算单个任务的成本反而下降。
+142a1f058bc8｜｜花九位数，独享未发布的 AI？｜｜据 Axios 报道，OpenAI 和 Anthropic 正与部分伙伴洽谈独家提前使用权，最强的 AI 可能因此分出两个等级。
+750d39fa58e7｜｜GPT-Ada 解开专家多年没攻下的难题｜｜它用 48 小时独立做出扑克 AI，OpenAI 研究员 Noam Brown 称其为单挑无限注德州扑克迄今最强，途中还解决了他读博六年没解开的优化问题。
+6b87f8dbd3e6｜｜12 家 AI 聊天服务，全都给独立安全测试设障｜｜Transluce 调查发现，这些日活合计超过 10 亿的服务设置了法律和技术门槛，有些面向大众的 App 还不如开发者接口安全。
+2e248cceb95c｜｜纽约州要求 AI 公司公开训练数据摘要｜｜州长签署两项法案，另一项要求用元数据标明 AI 生成内容的来源，但光靠摘要能否帮创作者维权还不好说。
+d66ec8cac240｜｜OpenAI 为什么不敢全面开放 GPT-Ada｜｜它能优化 AI 软硬件、搭建 3D 环境、控制机器人。OpenAI 担心它加速整个 AI 研发，并带来严重的网络安全风险，所以只给精选伙伴使用。
+1c9692f31592｜｜金融 AI 公司 Hebbia 用 GPT-6.3 省下四成步骤｜｜OpenAI 客户案例：交易团队花更少时间拼凑数字，更多时间判断数字的含义。
+996a2b0ffaad｜｜OpenAI 推出网络安全模型 GPT-6.2 Cyber｜｜面向漏洞研究和二进制逆向工程，通过 Daybreak Red 提供抢先使用。
+a1a890e0b687｜｜LFM3 在笔记本和手机上最高快 4.5 倍｜｜Hugging Face 介绍 DFlash2 草稿模型如何加速本地运行的 AI。｜｜LFM3 runs up to 4.5 times faster on laptops and phones｜｜Hugging Face explains how DFlash2 drafter models speed up AI that runs locally.
+a90f66928831｜｜万亿市场，实际收入 38 亿：具身智能的泡沫有多大？｜｜一份新报告在北京发布，盘点中国机器人行业的真实商业化进度。｜｜China's trillion-yuan robot market is earning ¥3.8bn｜｜A new report presented in Beijing measures how far the country's embodied-AI industry has really got in turning promise into revenue.
+1a45ab573308｜｜元戎启行新一代 Robotaxi 在深圳示范运营｜｜基于量产车打造，公司希望借规模化制造的优势拓展全球市场。｜｜DeepRoute.ai begins trial runs of its new robotaxi in Shenzhen｜｜The vehicle is based on a mass-produced car, a cost advantage that the company hopes will help it expand abroad.
+d423e6667577｜｜魏牌混合固液电池新车 26.98 万元起｜｜长城旗下魏牌用上混合固液超充电池，承诺自燃报废就赔新车，座舱和辅助驾驶各配一套 VLA 模型。｜｜Wey launches a car with a hybrid solid-liquid battery｜｜Prices start at ¥269,800. The Great Wall brand promises a new vehicle if yours is written off by spontaneous combustion.
+b6808cbbb626｜｜紫东太初开源 4B 具身模型：参数减半，能力更强｜｜一个「大脑」能适配多种机器人，重点是感知真实世界和控制机身。｜｜Zidong Taichu open-sources a compact model for robots｜｜With half the parameters of its predecessor, the 4B model is said to perform better, and one "brain" can run several types of machine.
+12498affea38｜｜SKIP
+4d42d2ca56f0｜｜本周最多人看的 5 支品牌合作视频｜｜Tubefilter 根据 Gospel Stats 数据整理 YouTube 赞助内容，本周关键词是 MrBeast 黑粉、足球流氓和凶杀案。
+b09960872c29｜｜YouTube 让合作视频更容易被看见｜｜2027 年起，联合创作的视频会自动出现在所有参与者的频道上，即使不是由他们上传。
+0dbdaa6d0d6e｜｜Jonathan Wingfield：把采访当成一场表演｜｜《To Be Magazine》专访 System Magazine 的 Jonathan Wingfield，聊他如何做采访。｜｜Jonathan Wingfield performs the interview｜｜To Be Magazine turns the tables on System's Jonathan Wingfield, for a conversation about the art of asking questions.
+fd5bd984f99c｜｜On 将在第五大道开大型门店｜｜WWD 报道，瑞士跑鞋品牌 On 将在纽约第五大道开设一家大店，进一步扩大在当地的存在感。｜｜On is set to open a massive Fifth Avenue store｜｜WWD reports that the Swiss running brand is strengthening its presence in New York with a large new shop on the city's best-known retail street.
+753e0204496a｜｜On Cloudvista 2 评测：160 欧的砾石越野两用鞋｜｜西班牙越野跑网站测试了这双适合碎石路和山径的跑鞋。｜｜On Cloudvista 2 review: a €160 shoe for gravel and trail｜｜Trail Running Spain puts On's latest all-terrain runner to the test.
+09ad268cfc23｜｜On Cloudsurfer Trail 2 评测：从公路跑进山里｜｜定位为公路与越野两用的日常训练鞋，售价 170 欧元。｜｜On Cloudsurfer Trail 2 review: from road to trail for €170｜｜Trail Running Spain assesses the shoe as a daily trainer for runners whose routes mix tarmac and dirt.
+770c91cc7223｜｜Kevin Durant 回应 Nike 终止终身合约｜｜Sneaker News 整理了杜兰特在与 Nike 分手后的公开回应。｜｜Kevin Durant responds to Nike ending his lifetime contract｜｜Sneaker News covers the player's reaction to the abrupt end of one of basketball's longest shoe partnerships.
+23972d0aced6｜｜杜兰特的 KD 签名鞋接下来怎么办？｜｜现有鞋款会继续销售，而他可以和其他品牌签约。｜｜What happens to Kevin Durant's KD shoes now?｜｜Current pairs will stay on sale, and the player is free to sign with another brand.
+983c357237d3｜｜SKIP
+873bc648b0ec｜｜SKIP
+fb685dd0a0f6｜｜SKIP
+f8c8b8b1b3a3｜｜SKIP
+b9881cf0a4f2｜｜SKIP
+6a4244056ffe｜｜SKIP
+0d532f74abf6｜｜SKIP
+f0ae41338ea5｜｜SKIP
+b5d6bd5b8a5a｜｜SKIP
+191231bf3430｜｜SKIP
+e86c773126ef｜｜SKIP
+2bce7c1a0227｜｜SKIP
+826ff95d406e｜｜SKIP
+f4110be563fa｜｜SKIP
+da86a67d4c64｜｜SKIP
+725d67044b60｜｜SKIP
+efaf67357c6e｜｜SKIP
+bf776016885c｜｜SKIP
+05ac6859941c｜｜SKIP
+59d5972233ef｜｜SKIP
+76b1f931986a｜｜SKIP
+b50ff361b758｜｜SKIP
+04d9753f9f87｜｜SKIP
+f9e0ef8739b1｜｜SKIP
+962f777e552c｜｜SKIP
+3f6fe6935c22｜｜SKIP
+ee68125826cc｜｜SKIP
+4c59dd119318｜｜SKIP
+1a28bc6ae240｜｜SKIP
+4dc91c1eaff5｜｜SKIP
+e318413eccdb｜｜SKIP
+af3472cab8c3｜｜SKIP
+f24b6b52e428｜｜SKIP
+e3b4e4d29902｜｜SKIP
+cec777737a16｜｜SKIP
+6ec3bc80bd61｜｜SKIP
+65626a5b90c5｜｜SKIP
+eb0e57ae5648｜｜SKIP
+05fd6afbf932｜｜SKIP
+6ae212d442b8｜｜SKIP
+b0ea751079b3｜｜SKIP
+859a6ef5ca0c｜｜SKIP
+2186b3e372e9｜｜SKIP
+a8c883ba8fe6｜｜SKIP
+0d574772f2a5｜｜SKIP
+28aa24c94307｜｜SKIP
+272ad5be7c30｜｜SKIP
+804bc01be9aa｜｜SKIP
+2f234f5e40a3｜｜SKIP
+3f2e6140e17e｜｜SKIP
+aeb89b9906aa｜｜SKIP
+6f136cf0a6d2｜｜SKIP
+1b90edb9bb39｜｜SKIP
+98b962ed8d39｜｜SKIP
+d2b1ad1be2ff｜｜SKIP
+52a7559a2b8b｜｜SKIP
+5d8e13c8ef5d｜｜SKIP
+452722a9a490｜｜SKIP
+70e3c6e7513d｜｜SKIP
+526f64946d06｜｜SKIP
+0495d6ccd34a｜｜SKIP
+a6dfcbfc9894｜｜SKIP
+30d047c09567｜｜SKIP
+6a7ddc8f7b88｜｜SKIP
+8af37b5c416b｜｜SKIP
+d7185ea5b9e1｜｜SKIP
+190433c98e9f｜｜SKIP
+cd2d5935feba｜｜SKIP
+a6c91eb2d7e1｜｜SKIP
+fe64f4ab6a82｜｜SKIP
+2ae5183bd83d｜｜SKIP
+491ff9686686｜｜SKIP
+982cca3ca327｜｜SKIP
+26868638f453｜｜SKIP
+afa12dabf296｜｜SKIP
+955c75de53c7｜｜SKIP
